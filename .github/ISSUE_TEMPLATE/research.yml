@@ -1,0 +1,23 @@
+name: Research checkpoint
+description: Formal algebra and reproducible evidence
+title: "[SVA-XX] "
+labels: ["research"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Question, type domain, assumptions, hypothesis
+    validations:
+      required: true
+  - type: textarea
+    id: controls
+    attributes:
+      label: Independent oracle, baselines, numerical and dependency controls
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance gates, counterexamples and evidence
+    validations:
+      required: true
