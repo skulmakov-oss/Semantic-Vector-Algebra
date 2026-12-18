@@ -69,7 +69,7 @@ lift. `IndependentPair` is built only by `declare_independent(a, b)`.
    (X ∘ Y) ∘ Z or X ∘ (Y ∘ Z) under T. Exists only for K6.
 
 Out of scope: the range of outputs over all couplings with given marginals (Fréchet-type bounds,
-linear programming); recorded as a possible SVA-03 item. Float lifts: no claim (§5 K9).
+linear programming); recorded as a possible SVA-03 item. Float lifts: no claim (§6 K9).
 
 ## 5. Invalid input policy
 
@@ -189,4 +189,6 @@ No change to the Semantic quad, to SVA-01 or to the protocol.
 
 ## 12. Amendments
 
-None.
+- A1, 2026-12-18 (OWNER review of `44c1e8c`): §4 cross-reference corrected from "§5 K9" to
+  "§6 K9"; K9 is defined in §6. Editorial only; no hypothesis, domain, operation, error code,
+  experiment or gate changed.
