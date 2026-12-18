@@ -42,5 +42,21 @@
       "only_coupling": {"T,F": "1/2", "T,T": "1/2"},
       "output": ["0", "0", "1/2", "1/2"],
       "claim": "a vertex operand admits only the product coupling, so every J with these marginals equals a b^T and gives the same output"}
+  },
+  "k7_named_lifts": {
+    "note": "machine-readable copy of protocol section 5 K7 frozen witness; reuse of one operand a modelled three ways",
+    "operand_a": ["1/2", "0", "1/2", "0"],
+    "couplings": {
+      "independent_redraw": {"N,N": "1/4", "N,T": "1/4", "T,N": "1/4", "T,T": "1/4"},
+      "diagonal_reuse": {"N,N": "1/2", "T,T": "1/2"},
+      "antidiagonal": {"N,T": "1/2", "T,N": "1/2"}
+    },
+    "outputs": {
+      "knowledge_join": {"independent_redraw": ["1/4", "0", "3/4", "0"], "diagonal_reuse": ["1/2", "0", "1/2", "0"], "antidiagonal": ["0", "0", "1", "0"]},
+      "truth_or": {"independent_redraw": ["1/4", "0", "3/4", "0"], "diagonal_reuse": ["1/2", "0", "1/2", "0"], "antidiagonal": ["0", "0", "1", "0"]},
+      "knowledge_meet": {"independent_redraw": ["3/4", "0", "1/4", "0"], "diagonal_reuse": ["1/2", "0", "1/2", "0"], "antidiagonal": ["1", "0", "0", "0"]},
+      "truth_and": {"independent_redraw": ["3/4", "0", "1/4", "0"], "diagonal_reuse": ["1/2", "0", "1/2", "0"], "antidiagonal": ["1", "0", "0", "0"]}
+    },
+    "claim": "independent redraw breaks idempotence for all four lifts; diagonal reuse restores a; all three couplings have marginals (a, a)"
   }
 }

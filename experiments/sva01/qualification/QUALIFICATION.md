@@ -3,6 +3,8 @@
 Dispatch: OWNER comment on issue #1, 2026-12-18 ("GO for independent qualification and tensor
 contract design"). Target: PR #2 at `4480ff9710f38569f145c8dac3c7c5a5a88cf638`.
 Evidence: `evidence/SVA-01-QUAL/`. Prior evidence in `evidence/SVA-01/` is unchanged.
+The copy `evidence/SVA-01-QUAL/QUALIFICATION.md` is the receipt as committed in `92cfe76`; the scope
+note under Limitations was added later (`fc2fb73`) and is deliberately not copied into the receipt.
 Prior art: the H1 bijection is Theorem 2 of Klein, Majer, Rafiee Rad, arXiv:2003.07408 (2020);
 see `docs/RELATED_WORK.md`. Attribution unchanged.
 
