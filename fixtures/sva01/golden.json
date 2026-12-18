@@ -1,0 +1,35 @@
+{
+  "_doc": "SVA-01 golden fixtures. Values computed by hand (see proofs/SVA-01/PROOFS.md), written as exact rational strings. Component order N,F,T,S. Frozen before implementation.",
+  "valid": [
+    {"id": "vertex_N", "w": ["1","0","0","0"], "p": "0", "n": "0", "c": "0", "lo": "0", "hi": "0", "delta": "0", "vertex": "N", "entropy_bits": "0"},
+    {"id": "vertex_F", "w": ["0","1","0","0"], "p": "0", "n": "1", "c": "0", "lo": "0", "hi": "0", "delta": "0", "vertex": "F", "entropy_bits": "0"},
+    {"id": "vertex_T", "w": ["0","0","1","0"], "p": "1", "n": "0", "c": "0", "lo": "0", "hi": "0", "delta": "0", "vertex": "T", "entropy_bits": "0"},
+    {"id": "vertex_S", "w": ["0","0","0","1"], "p": "1", "n": "1", "c": "1", "lo": "1", "hi": "1", "delta": "0", "vertex": "S", "entropy_bits": "0"},
+    {"id": "A_half_N_half_S", "w": ["1/2","0","0","1/2"], "p": "1/2", "n": "1/2", "c": "1/2", "lo": "0", "hi": "1/2", "delta": "1/4", "vertex": null, "entropy_bits": "1"},
+    {"id": "B_half_F_half_T", "w": ["0","1/2","1/2","0"], "p": "1/2", "n": "1/2", "c": "0", "lo": "0", "hi": "1/2", "delta": "-1/4", "vertex": null, "entropy_bits": "1"},
+    {"id": "uniform", "w": ["1/4","1/4","1/4","1/4"], "p": "1/2", "n": "1/2", "c": "1/4", "lo": "0", "hi": "1/2", "delta": "0", "vertex": null, "entropy_bits": "2"},
+    {"id": "edge_N_T", "w": ["1/2","0","1/2","0"], "p": "1/2", "n": "0", "c": "0", "lo": "0", "hi": "0", "delta": "0", "vertex": null, "entropy_bits": "1"},
+    {"id": "edge_F_S", "w": ["0","1/3","0","2/3"], "p": "2/3", "n": "1", "c": "2/3", "lo": "2/3", "hi": "2/3", "delta": "0", "vertex": null, "entropy_bits": null},
+    {"id": "interior_1", "w": ["1/6","1/3","1/4","1/4"], "p": "1/2", "n": "7/12", "c": "1/4", "lo": "1/12", "hi": "1/2", "delta": "-1/24", "vertex": null, "entropy_bits": null},
+    {"id": "interior_2", "w": ["1/10","1/5","3/10","2/5"], "p": "7/10", "n": "3/5", "c": "2/5", "lo": "3/10", "hi": "3/5", "delta": "-1/50", "vertex": null, "entropy_bits": null}
+  ],
+  "invalid_weighted": [
+    {"id": "negative", "w": ["1/2","1/2","1/2","-1/2"], "code": "NEGATIVE"},
+    {"id": "sum_below_one", "w": ["1/2","1/4","0","0"], "code": "SUM"},
+    {"id": "sum_above_one", "w": ["1/2","1/2","1/2","0"], "code": "SUM"},
+    {"id": "all_zero", "w": ["0","0","0","0"], "code": "SUM"},
+    {"id": "arity_3", "w": ["1/2","1/4","1/4"], "code": "ARITY"},
+    {"id": "arity_5", "w": ["1/4","1/4","1/4","1/4","0"], "code": "ARITY"}
+  ],
+  "invalid_coords": [
+    {"id": "c_above_min", "e": ["1/2","1/2","3/4"], "code": "INFEASIBLE"},
+    {"id": "c_below_lower", "e": ["1/2","3/4","1/8"], "code": "INFEASIBLE"},
+    {"id": "p_above_one", "e": ["3/2","1/2","1/2"], "code": "INFEASIBLE"},
+    {"id": "c_negative", "e": ["0","0","-1/4"], "code": "INFEASIBLE"}
+  ],
+  "scores": [
+    {"id": "scores_basic", "s": ["2","0","1","1"], "normalized": ["1/2","0","1/4","1/4"]},
+    {"id": "scores_zero", "s": ["0","0","0","0"], "code": "ZERO_MASS"},
+    {"id": "scores_negative", "s": ["1","-1","0","1"], "code": "NEGATIVE"}
+  ]
+}

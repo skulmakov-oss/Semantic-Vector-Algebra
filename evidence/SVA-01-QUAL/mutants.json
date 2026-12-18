@@ -1,0 +1,105 @@
+{
+  "mutants": 14,
+  "applied": 14,
+  "killed": 14,
+  "results": [
+    {
+      "id": "M01_p_from_T_only",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=12)"
+    },
+    {
+      "id": "M02_c_is_wN",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1, errors=10)"
+    },
+    {
+      "id": "M03_reconstruct_swaps_F_T",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=8)"
+    },
+    {
+      "id": "M04_interval_hi_max",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=7, errors=1)"
+    },
+    {
+      "id": "M05_interval_lo_unclamped",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3, errors=1)"
+    },
+    {
+      "id": "M06_sum_not_checked",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)"
+    },
+    {
+      "id": "M07_zero_scores_to_uniform",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)"
+    },
+    {
+      "id": "M08_floats_accepted",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)"
+    },
+    {
+      "id": "M09_polytope_missing_lower",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)"
+    },
+    {
+      "id": "M10_dependence_sign",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=6)"
+    },
+    {
+      "id": "M11_decode_argmax",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=5)"
+    },
+    {
+      "id": "M12_completion_swaps_F_T",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)"
+    },
+    {
+      "id": "M13_negative_mass_accepted",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)"
+    },
+    {
+      "id": "M14_marginals_no_domain_check",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (errors=3)"
+    }
+  ]
+}

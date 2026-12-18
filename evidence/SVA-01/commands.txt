@@ -1,0 +1,3 @@
+python3 -I tests/sva01/run_tests.py -v                 # G1-G4
+python3 -I tests/sva01/mutants.py evidence/SVA-01/mutants.json   # G5
+python3 -I experiments/sva01/run_e1.py OUT_DIR          # G6 / E1, run twice (run-a, run-b)

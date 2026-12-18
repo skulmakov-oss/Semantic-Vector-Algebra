@@ -1,0 +1,4 @@
+run-a exit=0
+run-b exit=0
+unittest exit=0 (25 tests OK)
+mutants exit=0 (14 applied, 14 killed; mutants.json equal to evidence/SVA-01/mutants.json)

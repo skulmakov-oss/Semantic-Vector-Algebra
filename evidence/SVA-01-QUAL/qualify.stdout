@@ -1,0 +1,88 @@
+PASS P1 coords->reconstruct identity (polynomial, exact)
+PASS P1 reconstruct->coords identity (polynomial, exact)
+PASS P3 w - indep = delta(1,-1,-1,1) (polynomial, exact)
+PASS P3 delta = wN*wS - wF*wT (polynomial, exact)
+PASS P1 polytope vertices == images of N,F,T,S
+PASS P1 polytope implies p,n in [0,1] (vertex hull)
+PASS P2 both fiber endpoints admissible on 61x61 marginal lattice
+PASS P2 epsilon beyond either endpoint inadmissible
+PASS P2 fiber degenerate iff p or n in {0,1}
+PASS P3 AM-GM chain holds on D=120 grid
+PASS P3 max |delta| = 1/4 attained only at A and B (D=120)
+PASS P3 delta(A)=+1/4, delta(B)=-1/4
+PASS P4 readouts distinct
+PASS P5 vertex marginals equal discrete evidence bits
+PASS P6 categorical over 4 labels is the same simplex (definitional, no test)
+PASS Q2 grid D=12 regenerated equals recorded E1 metrics
+PASS Q2 grid D=24 regenerated equals recorded E1 metrics
+PASS Q2 grid D=60 regenerated equals recorded E1 metrics
+PASS Q3 evidence/SVA-01/SHA256SUMS verifies at 4480ff9
+PASS Q3 E1 raw outputs (run-a, run-b) match recorded SHA256
+PASS Q3 golden fixture values recomputed independently
+PASS Q5 boundary sweep: no P7 bound violation (precondition cases)
+PASS Q5 float32 emulation equals native numpy float32 on every case
+{
+ "f64": {
+  "max_err_over_u": 1.625,
+  "seed": 2026121801,
+  "family": "interior",
+  "reproducer": {
+   "input_hex": [
+    "0x1.6b9a7b5367a66p-1",
+    "0x1.1b7bb3d210260p-3",
+    "0x1.044813bd3db20p-3",
+    "0x1.8e9259189c754p-6"
+   ],
+   "output_hex": [
+    "0x1.6b9a7b5367a67p-1",
+    "0x1.1b7bb3d210260p-3",
+    "0x1.044813bd3db20p-3",
+    "0x1.8e9259189c754p-6"
+   ],
+   "abs_err": 1.8041124150158794e-16,
+   "precondition_ok": true
+  }
+ },
+ "f32_emulated": {
+  "max_err_over_u": 1.625,
+  "seed": 2026121801,
+  "family": "interior",
+  "reproducer": {
+   "input_hex": [
+    "0x1.360c2a0000000p-1",
+    "0x1.cd68c00000000p-4",
+    "0x1.85fcb00000000p-3",
+    "0x1.763c960000000p-4"
+   ],
+   "output_hex": [
+    "0x1.360c260000000p-1",
+    "0x1.cd68c20000000p-4",
+    "0x1.85fcb00000000p-3",
+    "0x1.763c960000000p-4"
+   ],
+   "abs_err": 9.685754776000977e-08,
+   "precondition_ok": true
+  }
+ },
+ "f32_numpy": {
+  "max_err_over_u": 1.625,
+  "seed": 2026121801,
+  "family": "interior",
+  "reproducer": {
+   "input_hex": [
+    "0x1.360c2a0000000p-1",
+    "0x1.cd68c00000000p-4",
+    "0x1.85fcb00000000p-3",
+    "0x1.763c960000000p-4"
+   ],
+   "output_hex": [
+    "0x1.360c260000000p-1",
+    "0x1.cd68c20000000p-4",
+    "0x1.85fcb00000000p-3",
+    "0x1.763c960000000p-4"
+   ],
+   "abs_err": 9.685754776000977e-08,
+   "precondition_ok": true
+  }
+ }
+}

@@ -1,0 +1,9 @@
+date_utc: 2026-12-18T04:52:17Z
+python: Python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+Linux 6.18.44-fc-v2836 x86_64
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz x4
+base: 3e85abcec1400b4caa6279b74db28ba34fe7d448
+code_commit: 9e0e15b6090fddb1023886c18e10623f0256aa99
+deps: python stdlib only (fractions, unittest, random, struct, math, json, gzip, statistics)
+installs: none
+run_e1_sha256: 5c87452b69d950866b5ecab645f0e2a3bbf01e543200e08f7de5ab7417d251a8  (E1 run-a and run-b executed with this exact file, committed as fbbdcd9 right after the runs)
