@@ -94,3 +94,10 @@ python3 -I experiments/sva01/run_e1.py OUT_DIR
 
 Python 3.13 standard library only. Receipts in `evidence/SVA-01/`; raw E1 outputs are kept outside
 the repository (`*.gz` is ignored) and listed with SHA256 in `evidence/SVA-01/e1_raw_sha256.txt`.
+
+## Erratum (2026-12-18, QUAL-01)
+
+The sentence in §4 "The float pipeline created no negative on inputs whose float values sum
+exactly to 1" holds for the 624 E1 stress inputs only. The independent boundary sweep found
+negative components down to −2.5 u on inputs with an exactly unit float sum, all within the P7
+bound. H7 is unaffected. Details and reproducer: `experiments/sva01/qualification/QUALIFICATION.md`.

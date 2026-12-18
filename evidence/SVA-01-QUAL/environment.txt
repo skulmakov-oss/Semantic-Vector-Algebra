@@ -1,0 +1,7 @@
+source: github.com/skulmakov-oss/Semantic-Vector-Algebra @ 4480ff9710f38569f145c8dac3c7c5a5a88cf638 (fresh clone, detached, clean)
+qualify.py sha256: 05a3e23c90073e8f6b53773e1e41f74c356e12d4b544d3280bd69e574e225b7d
+python: 3.13.18 (CPython, standard library + numpy for native float32 only)
+numpy: 2.5.3 (preinstalled; nothing installed)
+platform: Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz x 4
+date: 2026-12-18

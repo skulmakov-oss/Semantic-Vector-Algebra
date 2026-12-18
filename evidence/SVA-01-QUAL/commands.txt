@@ -1,0 +1,8 @@
+git clone <repo> sva-qual/src && git -C sva-qual/src checkout --detach 4480ff9710f38569f145c8dac3c7c5a5a88cf638
+# independent qualification (does not import src/python/sva); run twice, outputs compared byte for byte
+cd sva-qual && SVA_E1_RUNS=<dir holding E1-run-a/ E1-run-b/> python3 -I <branch>/experiments/sva01/qualification/qualify.py sva-qual/src QUAL-01/run-a
+cd sva-qual && SVA_E1_RUNS=<dir holding E1-run-a/ E1-run-b/> python3 -I <branch>/experiments/sva01/qualification/qualify.py sva-qual/src QUAL-01/run-b
+cmp QUAL-01/run-a/qualification.json QUAL-01/run-b/qualification.json
+# recorded tests and mutation controls rerun at 4480ff9
+cd sva-qual/src && python3 -I tests/sva01/run_tests.py
+cd sva-qual/src && python3 -I tests/sva01/mutants.py      # writes mutants.json, compared with evidence/SVA-01/mutants.json (equal)
