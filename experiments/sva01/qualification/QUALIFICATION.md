@@ -87,6 +87,9 @@ perturbations below half an ulp of the mass beside them), as E1 had already repo
 - P6 is a definitional statement and is not machine-checked.
 - The boundary sweep is randomized within families; it shows the bound is not exceeded on these
   inputs and that the observed maximum is 1.625 u, not that 1.625 u is the true supremum.
+- Scope of the grid results (noted on OWNER review, 2026-12-18): the D = 12/24/60 metrics measure
+  exact reconstruction and the gap to the independent completion. They say nothing about
+  downstream decision error; no decision or task metric exists at this head.
 - Raw sweep output (1.5 MB) is kept outside the repository; its SHA256 for both runs is in
   `evidence/SVA-01-QUAL/raw_sha256.txt`.
 

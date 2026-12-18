@@ -1,0 +1,46 @@
+{
+  "schema": "sva02-dependence-witness/1",
+  "status": "PROTOCOL FIXTURE, hand-computed, exact rationals as strings; no SVA-02 implementation exists",
+  "basis": ["N", "F", "T", "S"],
+  "bits_t_f": {"N": [0, 0], "F": [0, 1], "T": [1, 0], "S": [1, 1]},
+  "within_quad": {
+    "note": "dependence between the truth bit and the falsity bit inside one quadit (SVA-01 delta)",
+    "cases": [
+      {"name": "X = 1/2 N + 1/2 S", "w": ["1/2", "0", "0", "1/2"],
+       "p": "1/2", "n": "1/2", "c": "1/2", "joint_interval": ["0", "1/2"], "delta": "1/4",
+       "independent_completion": ["1/4", "1/4", "1/4", "1/4"],
+       "w_minus_independent": ["1/4", "-1/4", "-1/4", "1/4"], "l1_to_independent": "1", "tv_to_independent": "1/2"},
+      {"name": "Y = 1/2 F + 1/2 T", "w": ["0", "1/2", "1/2", "0"],
+       "p": "1/2", "n": "1/2", "c": "0", "joint_interval": ["0", "1/2"], "delta": "-1/4",
+       "independent_completion": ["1/4", "1/4", "1/4", "1/4"],
+       "w_minus_independent": ["-1/4", "1/4", "1/4", "-1/4"], "l1_to_independent": "1", "tv_to_independent": "1/2"}
+    ],
+    "claim": "X and Y have equal marginals (p, n) = (1/2, 1/2), joint masses at the opposite ends of the feasible interval, and the same independent reconstruction, which equals neither",
+    "negative_control": {"name": "uniform", "w": ["1/4", "1/4", "1/4", "1/4"],
+      "p": "1/2", "n": "1/2", "c": "1/4", "delta": "0",
+      "independent_completion": ["1/4", "1/4", "1/4", "1/4"],
+      "claim": "factorization is exact: w equals its independent completion"}
+  },
+  "between_operands": {
+    "note": "dependence between the two operands of a binary lift (joint table J), independent of each operand's own delta",
+    "lift": "knowledge join (t1 or t2, f1 or f2)",
+    "operand_a": {"name": "X", "w": ["1/2", "0", "0", "1/2"]},
+    "operand_b": {"name": "Y", "w": ["0", "1/2", "1/2", "0"]},
+    "tables": [
+      {"name": "J_ind = a b^T", "nonzero": {"N,F": "1/4", "N,T": "1/4", "S,F": "1/4", "S,T": "1/4"},
+       "row_marginal": ["1/2", "0", "0", "1/2"], "col_marginal": ["0", "1/2", "1/2", "0"],
+       "output": ["0", "1/4", "1/4", "1/2"]},
+      {"name": "J_1", "nonzero": {"N,F": "1/2", "S,T": "1/2"},
+       "row_marginal": ["1/2", "0", "0", "1/2"], "col_marginal": ["0", "1/2", "1/2", "0"],
+       "output": ["0", "1/2", "0", "1/2"]},
+      {"name": "J_2", "nonzero": {"N,T": "1/2", "S,F": "1/2"},
+       "row_marginal": ["1/2", "0", "0", "1/2"], "col_marginal": ["0", "1/2", "1/2", "0"],
+       "output": ["0", "0", "1/2", "1/2"]}
+    ],
+    "claim": "J_1 and J_2 have the same operand distributions (X, Y) and give different knowledge-join outputs; both differ from the independent product",
+    "negative_control": {"name": "degenerate operand", "operand_a": ["0", "0", "1", "0"], "operand_b": ["0", "1/2", "1/2", "0"],
+      "only_coupling": {"T,F": "1/2", "T,T": "1/2"},
+      "output": ["0", "0", "1/2", "1/2"],
+      "claim": "a vertex operand admits only the product coupling, so every J with these marginals equals a b^T and gives the same output"}
+  }
+}

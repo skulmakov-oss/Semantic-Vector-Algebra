@@ -101,6 +101,42 @@ not confuse them: L-ind assumes independence across quadits only and keeps each 
   produce negative components of size up to 2.5u on valid inputs, so a float lift must report
   negatives and the bound, never clamp silently.
 
+## 5a. Dependence witness (frozen fixture `fixtures/sva02/dependence_witness.json`)
+
+Added on OWNER review of PR #2 (2026-12-18). Exact rationals, computed by hand; the fixture holds
+the same numbers. Two kinds of dependence are kept apart.
+
+Within one quadit (truth bit against falsity bit, SVA-01 δ):
+
+| quadit | w (N, F, T, S) | p | n | c | δ | independent reconstruction |
+|---|---|---|---|---|---|---|
+| X = ½N + ½S | (½, 0, 0, ½) | ½ | ½ | ½ | +¼ | (¼, ¼, ¼, ¼) |
+| Y = ½F + ½T | (0, ½, ½, 0) | ½ | ½ | 0 | −¼ | (¼, ¼, ¼, ¼) |
+
+X and Y have equal marginals and joint masses at the two ends of the feasible interval [0, ½].
+Both reconstruct under independence to the uniform quadit, which is neither of them:
+w − ind = ±¼ (1, −1, −1, 1), L1 distance 1, total variation ½ each. These are the two |δ| = ¼
+maximizers of SVA-01 P3. Negative control: the uniform quadit itself has δ = 0 and equals its
+independent reconstruction exactly.
+
+Between the two operands of a binary lift (joint table J), lift = knowledge join ⊕, operands
+a = X and b = Y. Every table below has row marginal X and column marginal Y.
+
+| table | nonzero entries | output (N, F, T, S) |
+|---|---|---|
+| J_ind = a bᵀ | (N,F) ¼, (N,T) ¼, (S,F) ¼, (S,T) ¼ | (0, ¼, ¼, ½) |
+| J₁ | (N,F) ½, (S,T) ½ | (0, ½, 0, ½) |
+| J₂ | (N,T) ½, (S,F) ½ | (0, 0, ½, ½) |
+
+Hand computation: N⊕F = F, N⊕T = T, S⊕F = S, S⊕T = S. J₁ and J₂ have the same operand
+distributions and give different outputs, and both differ from the independent product. The
+operands' own δ (+¼ and −¼) is the same in all three rows, so the difference comes only from the
+coupling between operands. Negative control: with a vertex operand a = T and b = Y, the only
+coupling is (T,F) ½, (T,T) ½ = a bᵀ, so the output (0, 0, ½, ½) does not depend on any
+dependence assumption.
+
+These values become golden fixtures for K3, K7 and K8 at the contract freeze.
+
 ## 6. Test plan (to be written only after the contract freeze)
 
 - Basis: all 16 pairs per op and 4 negation cases, exact equality, both lifts.
