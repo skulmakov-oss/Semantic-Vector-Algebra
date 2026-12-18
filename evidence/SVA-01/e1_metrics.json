@@ -1,0 +1,193 @@
+{
+  "falsified": [],
+  "grid": {
+    "12": {
+      "delta_zero_fraction": 0.14285714285714285,
+      "delta_zero_points": 65,
+      "distinct_marginal_pairs": 169,
+      "fiber_endpoint_mismatches": 0,
+      "h3_identity_failures": 0,
+      "interval_violations": 0,
+      "max_abs_delta": "1/4",
+      "maximizers": [
+        [
+          "0",
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "0",
+          "0",
+          "1/2"
+        ]
+      ],
+      "mean_total_variation_two_channel": 0.1457875457875458,
+      "nondegenerate_fibers": 121,
+      "points": 455,
+      "points_per_marginal_pair": 2.6923076923076925,
+      "round_trip_failures": 0,
+      "two_channel_exact_fraction": 0.14285714285714285
+    },
+    "24": {
+      "delta_zero_fraction": 0.05094017094017094,
+      "delta_zero_points": 149,
+      "distinct_marginal_pairs": 625,
+      "fiber_endpoint_mismatches": 0,
+      "h3_identity_failures": 0,
+      "interval_violations": 0,
+      "max_abs_delta": "1/4",
+      "maximizers": [
+        [
+          "0",
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "0",
+          "0",
+          "1/2"
+        ]
+      ],
+      "mean_total_variation_two_channel": 0.1407787274453941,
+      "nondegenerate_fibers": 529,
+      "points": 2925,
+      "points_per_marginal_pair": 4.68,
+      "round_trip_failures": 0,
+      "two_channel_exact_fraction": 0.05094017094017094
+    },
+    "60": {
+      "delta_zero_fraction": 0.012112512905744001,
+      "delta_zero_points": 481,
+      "distinct_marginal_pairs": 3721,
+      "fiber_endpoint_mismatches": 0,
+      "h3_identity_failures": 0,
+      "interval_violations": 0,
+      "max_abs_delta": "1/4",
+      "maximizers": [
+        [
+          "0",
+          "1/2",
+          "1/2",
+          "0"
+        ],
+        [
+          "1/2",
+          "0",
+          "0",
+          "1/2"
+        ]
+      ],
+      "mean_total_variation_two_channel": 0.13654945872820012,
+      "nondegenerate_fibers": 3481,
+      "points": 39711,
+      "points_per_marginal_pair": 10.672131147540984,
+      "round_trip_failures": 0,
+      "two_channel_exact_fraction": 0.012112512905744001
+    }
+  },
+  "protocol": "docs/spec/SVA-01-CONTRACT.md#7",
+  "random": {
+    "1": {
+      "abs_delta_mean": 0.06678661643669813,
+      "abs_delta_quantiles": {
+        "max": 0.24530122608353838,
+        "q0.5": 0.054878158661361476,
+        "q0.9": 0.1442377844175183,
+        "q0.99": 0.20710006911872572
+      },
+      "f32": {
+        "bound": 2.9802323808780784e-07,
+        "bound_violations": 0,
+        "max_err": 9.685754776000977e-08,
+        "max_err_over_u": 1.625,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "f64": {
+        "bound": 5.551115123125783e-16,
+        "bound_violations": 0,
+        "max_err": 1.8735013540549517e-16,
+        "max_err_over_u": 1.6875,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "fraction_abs_delta_below_1e-3": 0.01163,
+      "input_sum_defect_max": 1.8041124150158794e-16,
+      "samples": 100000
+    },
+    "2": {
+      "abs_delta_mean": 0.0667332546770295,
+      "abs_delta_quantiles": {
+        "max": 0.24823646101282879,
+        "q0.5": 0.054899216583083305,
+        "q0.9": 0.1442171107110572,
+        "q0.99": 0.2060275792969319
+      },
+      "f32": {
+        "bound": 2.9802323808780784e-07,
+        "bound_violations": 0,
+        "max_err": 9.685754776000977e-08,
+        "max_err_over_u": 1.625,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "f64": {
+        "bound": 5.551115123125783e-16,
+        "bound_violations": 0,
+        "max_err": 1.942890293094024e-16,
+        "max_err_over_u": 1.75,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "fraction_abs_delta_below_1e-3": 0.01204,
+      "input_sum_defect_max": 1.7780915628762273e-16,
+      "samples": 100000
+    },
+    "3": {
+      "abs_delta_mean": 0.06649124887856754,
+      "abs_delta_quantiles": {
+        "max": 0.24672695072584366,
+        "q0.5": 0.05461263823126816,
+        "q0.9": 0.1438929533749644,
+        "q0.99": 0.20729972402467717
+      },
+      "f32": {
+        "bound": 2.9802323808780784e-07,
+        "bound_violations": 0,
+        "max_err": 1.0244548320770264e-07,
+        "max_err_over_u": 1.71875,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "f64": {
+        "bound": 5.551115123125783e-16,
+        "bound_violations": 0,
+        "max_err": 1.8041124150158794e-16,
+        "max_err_over_u": 1.625,
+        "negative_components": 0,
+        "precondition_failures": 0,
+        "samples_with_negative": 0
+      },
+      "fraction_abs_delta_below_1e-3": 0.01203,
+      "input_sum_defect_max": 1.8041124150158794e-16,
+      "samples": 100000
+    }
+  },
+  "stress": {
+    "bound_violations": 0,
+    "cases": 624,
+    "cases_with_negative_component": 55,
+    "cases_with_positive_mass_flushed_to_zero": 292,
+    "max_err": 5.884448456459116e-17,
+    "precondition_failures": 230
+  }
+}

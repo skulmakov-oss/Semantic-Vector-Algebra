@@ -1,0 +1,30 @@
+test_agree_on_grid (test_differential.Differential.test_agree_on_grid) ... ok
+test_invalid_coords (test_golden.Golden.test_invalid_coords) ... ok
+test_invalid_weighted (test_golden.Golden.test_invalid_weighted) ... ok
+test_scores (test_golden.Golden.test_scores) ... ok
+test_valid_cases (test_golden.Golden.test_valid_cases) ... ok
+test_bool_str_none_rejected (test_golden.TypedErrors.test_bool_str_none_rejected) ... ok
+test_distribution_not_scores (test_golden.TypedErrors.test_distribution_not_scores) ... ok
+test_feature_tensor_not_a_distribution (test_golden.TypedErrors.test_feature_tensor_not_a_distribution) ... ok
+test_float_rejected (test_golden.TypedErrors.test_float_rejected) ... ok
+test_marginals_box (test_golden.TypedErrors.test_marginals_box) ... ok
+test_no_silent_normalization (test_golden.TypedErrors.test_no_silent_normalization) ... ok
+test_parse_exact_explicit (test_golden.TypedErrors.test_parse_exact_explicit) ... ok
+test_scores_not_a_distribution (test_golden.TypedErrors.test_scores_not_a_distribution) ... ok
+test_tuple_or_list_is_not_a_distribution (test_golden.TypedErrors.test_tuple_or_list_is_not_a_distribution) ... ok
+test_unknown_quad (test_golden.TypedErrors.test_unknown_quad) ... ok
+test_polytope_equals_nonnegativity (test_properties.H1Bijection.test_polytope_equals_nonnegativity) ... ok
+test_round_trip_all_grid (test_properties.H1Bijection.test_round_trip_all_grid) ... ok
+test_degenerate_iff_boundary (test_properties.H2Fiber.test_degenerate_iff_boundary) ... ok
+test_fiber_inside_interval_and_endpoints_attained (test_properties.H2Fiber.test_fiber_inside_interval_and_endpoints_attained) ... ok
+test_witness_A_B (test_properties.H2Fiber.test_witness_A_B) ... ok
+test_identity_and_bound (test_properties.H3IndependentLoss.test_identity_and_bound) ... ok
+test_independence_is_exact_when_delta_zero (test_properties.H3IndependentLoss.test_independence_is_exact_when_delta_zero) ... ok
+test_distinct (test_properties.H5Readouts.test_distinct) ... ok
+test_non_vertices_decode_none (test_properties.H6Embedding.test_non_vertices_decode_none) ... ok
+test_vertices (test_properties.H6Embedding.test_vertices) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.002s
+
+OK
