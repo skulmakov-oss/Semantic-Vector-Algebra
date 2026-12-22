@@ -1,0 +1,43 @@
+test_each_smuggling_variant_is_flagged (test_checker_audit.CheckerAudit.test_each_smuggling_variant_is_flagged) ... ok
+test_real_checker_passes_all_layers (test_checker_audit.CheckerAudit.test_real_checker_passes_all_layers) ... ok
+test_arity (test_errors.Errors.test_arity) ... ok
+test_domain (test_errors.Errors.test_domain) ... ok
+test_every_invalid_fixture_case_is_covered (test_errors.Errors.test_every_invalid_fixture_case_is_covered) ... ok
+test_marginal_mismatch (test_errors.Errors.test_marginal_mismatch) ... ok
+test_negative_and_sum (test_errors.Errors.test_negative_and_sum) ... ok
+test_op (test_errors.Errors.test_op) ... ok
+test_shape (test_errors.Errors.test_shape) ... ok
+test_type (test_errors.Errors.test_type) ... ok
+test_undetermined (test_errors.Errors.test_undetermined) ... ok
+test_associativity (test_golden.Golden.test_associativity) ... ok
+test_commutativity (test_golden.Golden.test_commutativity) ... ok
+test_de_morgan (test_golden.Golden.test_de_morgan) ... ok
+test_k7_absorption_and_distributivity (test_golden.Golden.test_k7_absorption_and_distributivity) ... ok
+test_k7_discrete_failures (test_golden.Golden.test_k7_discrete_failures) ... ok
+test_k7_idempotence_redraw_vs_reuse (test_golden.Golden.test_k7_idempotence_redraw_vs_reuse) ... ok
+test_k7_named_lifts (test_golden.Golden.test_k7_named_lifts) ... ok
+test_k8_between_operands (test_golden.Golden.test_k8_between_operands) ... ok
+test_lift_ind_cases (test_golden.Golden.test_lift_ind_cases) ... ok
+test_negation (test_golden.Golden.test_negation) ... ok
+test_tables_match_oracle (test_golden.Golden.test_tables_match_oracle) ... ok
+test_units (test_golden.Golden.test_units) ... ok
+test_basis_states_cannot_separate (test_review_required.DiagonalVsRedraw.test_basis_states_cannot_separate)
+Why the tests above use a mixed a: on basis states both couplings coincide (K1). ... ok
+test_diagonal_coupling_is_diag_a (test_review_required.DiagonalVsRedraw.test_diagonal_coupling_is_diag_a) ... ok
+test_mixed_a_separates_the_couplings (test_review_required.DiagonalVsRedraw.test_mixed_a_separates_the_couplings) ... ok
+test_marginals_only_never_answers (test_review_required.ImplicitIndependence.test_marginals_only_never_answers) ... ok
+test_three_couplings_three_outputs (test_review_required.ImplicitIndependence.test_three_couplings_three_outputs) ... ok
+test_ind_triples (test_sweeps.Associativity.test_ind_triples) ... ok
+test_lift3_cubes (test_sweeps.Associativity.test_lift3_cubes) ... ok
+test_checker_derives_the_golden_tables (test_sweeps.CheckerTables.test_checker_derives_the_golden_tables) ... ok
+test_filters_k4_fixture (test_sweeps.CheckerTables.test_filters_k4_fixture) ... ok
+test_coupling_lattice (test_sweeps.CouplingSweep.test_coupling_lattice) ... ok
+test_grid_pairs (test_sweeps.GridSweep.test_grid_pairs) ... ok
+test_negation_on_grid (test_sweeps.GridSweep.test_negation_on_grid)
+K5: involution; (p, n, c) -> (n, p, c); delta preserved; checker agrees. ... ok
+test_basis_both_lifts_and_negation (test_sweeps.K1Basis.test_basis_both_lifts_and_negation) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 347.506s
+
+OK
