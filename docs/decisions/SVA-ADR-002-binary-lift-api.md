@@ -1,6 +1,7 @@
 # SVA-ADR-002 — API of the two binary lifts
 
-Status: PROPOSED (awaiting OWNER acceptance). Stage: SVA-02.
+Status: ACCEPTED by OWNER 2026-12-22 (`SVA-02-PROTOCOL-REVIEW-2026-12-22.md`), items 1–7 as
+proposed. Stage: SVA-02.
 Depends on SVA-ADR-001 (PROPOSED). Accepting this ADR does not accept or freeze ADR-001; if ADR-001
 changes, this ADR is revisited.
 
