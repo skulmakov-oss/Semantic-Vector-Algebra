@@ -1,0 +1,6 @@
+# exact tree: git archive a7ae6ce582dbb51affecab02e40ec6f0539c1df0 | tar -x -C tree   (branch research/sva-02-contract, local)
+cd tree && python3 -I -B experiments/sva02/run_e2.py E2/run-a      # run-a and run-b in parallel
+cd tree && python3 -I -B experiments/sva02/run_e2.py E2/run-b
+cmp E2/run-a/metrics.json E2/run-b/metrics.json && cmp E2/run-a/raw/random_pairs.jsonl.gz E2/run-b/raw/random_pairs.jsonl.gz
+cd tree && python3 -I -B tests/sva02/run_tests.py -v               # full tier = E2 sets (G1-G4, audit)
+cd tree && python3 -I -B tests/sva02/mutants.py mutants.json       # G5, fast tier, 4 workers

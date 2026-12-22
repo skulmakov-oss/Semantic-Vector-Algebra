@@ -1,0 +1,68 @@
+{
+  "associativity": {
+    "K6_assoc_ind_fail": 0,
+    "K6_assoc_lift3_fail": 0,
+    "cube_den": 2,
+    "cube_op_cases": 8320,
+    "cubes": 2080,
+    "triple_D": 4,
+    "triple_op_cases": 171500,
+    "triple_points": 35
+  },
+  "basis": {
+    "K1_fail": 0,
+    "checks": 132
+  },
+  "contract": "docs/spec/SVA-02-CONTRACT.md section 9",
+  "couplings": {
+    "K2_fail": 0,
+    "K5_de_morgan_fail": 0,
+    "K6_comm_fail": 0,
+    "checker_bits_fail": 0,
+    "den": 6,
+    "sparse_fail": 0,
+    "table_op_cases": 217056,
+    "tables": 54264
+  },
+  "exact_failures_total": 0,
+  "experiment": "SVA-02 E2",
+  "float_controls_note": "K9: measurement only, no threshold, no claim",
+  "grid": {
+    "C1_fail": 0,
+    "D": 12,
+    "K2_fail": 0,
+    "K3_fail": 0,
+    "K4_checker_fail": 0,
+    "K5_fail": 0,
+    "pair_op_cases": 828100,
+    "pairs": 207025,
+    "points": 455,
+    "sparse_fail": 0
+  },
+  "random": {
+    "20261218": {
+      "exact_fail": 0,
+      "max_err_f32": 1.4947791631650934e-07,
+      "max_err_f64": 2.992101596626719e-16,
+      "neg_f32": 0,
+      "neg_f64": 0,
+      "pairs": 10000
+    },
+    "20261219": {
+      "exact_fail": 0,
+      "max_err_f32": 1.5821045724764655e-07,
+      "max_err_f64": 3.379159264699841e-16,
+      "neg_f32": 0,
+      "neg_f64": 0,
+      "pairs": 10000
+    },
+    "20261220": {
+      "exact_fail": 0,
+      "max_err_f32": 1.7419843659922054e-07,
+      "max_err_f64": 3.139282642677436e-16,
+      "neg_f32": 0,
+      "neg_f64": 0,
+      "pairs": 10000
+    }
+  }
+}

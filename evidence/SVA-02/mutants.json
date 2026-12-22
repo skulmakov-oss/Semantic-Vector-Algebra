@@ -1,0 +1,201 @@
+{
+  "tier": "fast",
+  "mutants": 14,
+  "protocol_mutants": 9,
+  "applied": 14,
+  "killed": 14,
+  "protocol_killed": 9,
+  "results": [
+    {
+      "id": "M01_neg_no_tf_swap",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=6)",
+      "failing_tests": [
+        "test_golden.Golden.test_de_morgan",
+        "test_golden.Golden.test_negation",
+        "test_golden.Golden.test_tables_match_oracle",
+        "test_sweeps.CouplingSweep.test_coupling_lattice",
+        "test_sweeps.GridSweep.test_negation_on_grid",
+        "test_sweeps.K1Basis.test_basis_both_lifts_and_negation"
+      ]
+    },
+    {
+      "id": "M02_exchange_tand_tor",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=13)",
+      "failing_tests": [
+        "test_golden.Golden.test_associativity",
+        "test_golden.Golden.test_commutativity",
+        "test_golden.Golden.test_de_morgan",
+        "test_golden.Golden.test_k7_absorption_and_distributivity",
+        "test_golden.Golden.test_k7_idempotence_redraw_vs_reuse",
+        "test_golden.Golden.test_k7_named_lifts",
+        "test_golden.Golden.test_lift_ind_cases",
+        "test_golden.Golden.test_tables_match_oracle",
+        "test_golden.Golden.test_units",
+        "test_review_required.DiagonalVsRedraw.test_mixed_a_separates_the_couplings",
+        "test_sweeps.CouplingSweep.test_coupling_lattice",
+        "test_sweeps.GridSweep.test_grid_pairs",
+        "test_sweeps.K1Basis.test_basis_both_lifts_and_negation"
+      ]
+    },
+    {
+      "id": "M03_exchange_kjoin_kmeet",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=12)",
+      "failing_tests": [
+        "test_golden.Golden.test_k7_absorption_and_distributivity",
+        "test_golden.Golden.test_k7_idempotence_redraw_vs_reuse",
+        "test_golden.Golden.test_k7_named_lifts",
+        "test_golden.Golden.test_k8_between_operands",
+        "test_golden.Golden.test_lift_ind_cases",
+        "test_golden.Golden.test_tables_match_oracle",
+        "test_golden.Golden.test_units",
+        "test_review_required.DiagonalVsRedraw.test_mixed_a_separates_the_couplings",
+        "test_review_required.ImplicitIndependence.test_three_couplings_three_outputs",
+        "test_sweeps.CouplingSweep.test_coupling_lattice",
+        "test_sweeps.GridSweep.test_grid_pairs",
+        "test_sweeps.K1Basis.test_basis_both_lifts_and_negation"
+      ]
+    },
+    {
+      "id": "M04_transpose_J_in_marginals",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3, errors=1)",
+      "failing_tests": [
+        "test_errors.Errors.test_marginal_mismatch",
+        "test_golden.Golden.test_k8_between_operands",
+        "test_review_required.ImplicitIndependence.test_three_couplings_three_outputs",
+        "test_sweeps.GridSweep.test_grid_pairs"
+      ]
+    },
+    {
+      "id": "M05_implicit_independence",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_errors.Errors.test_undetermined",
+        "test_review_required.ImplicitIndependence.test_marginals_only_never_answers"
+      ]
+    },
+    {
+      "id": "M06_drop_marginal_mismatch",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_errors.Errors.test_marginal_mismatch"
+      ]
+    },
+    {
+      "id": "M07_tensor_index_off_by_one",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_sweeps.CouplingSweep.test_coupling_lattice",
+        "test_sweeps.GridSweep.test_grid_pairs"
+      ]
+    },
+    {
+      "id": "M08_checker_mobius_sign",
+      "file": "checker_lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_sweeps.GridSweep.test_grid_pairs"
+      ]
+    },
+    {
+      "id": "M09_outer_for_diagonal_reuse",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)",
+      "failing_tests": [
+        "test_golden.Golden.test_k7_idempotence_redraw_vs_reuse",
+        "test_review_required.DiagonalVsRedraw.test_diagonal_coupling_is_diag_a",
+        "test_review_required.DiagonalVsRedraw.test_mixed_a_separates_the_couplings"
+      ]
+    },
+    {
+      "id": "X10_checker_imports_oracle",
+      "file": "checker_lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_checker_audit.CheckerAudit.test_real_checker_passes_all_layers"
+      ]
+    },
+    {
+      "id": "X11_closed_form_kjoin_wN",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (errors=1)",
+      "failing_tests": [
+        "test_sweeps.GridSweep.test_grid_pairs"
+      ]
+    },
+    {
+      "id": "X12_independent_pair_direct",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_errors.Errors.test_domain"
+      ]
+    },
+    {
+      "id": "X13_checker_tand_rule",
+      "file": "checker_lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_sweeps.CheckerTables.test_checker_derives_the_golden_tables",
+        "test_sweeps.CouplingSweep.test_coupling_lattice"
+      ]
+    },
+    {
+      "id": "X14_undetermined_marginals_dropped",
+      "file": "lift.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_errors.Errors.test_undetermined",
+        "test_review_required.ImplicitIndependence.test_marginals_only_never_answers"
+      ]
+    }
+  ]
+}

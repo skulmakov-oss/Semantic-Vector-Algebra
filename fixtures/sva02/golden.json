@@ -1,0 +1,629 @@
+{
+ "_doc": "SVA-02 golden fixtures. Values computed by hand (proofs/SVA-02/PROOFS.md), exact rational strings, component order N,F,T,S. Frozen before implementation. Couplings given as {\"row,col\": mass}; rows are the first operand.",
+ "basis": [
+  "N",
+  "F",
+  "T",
+  "S"
+ ],
+ "bits_t_f": {
+  "N": [
+   0,
+   0
+  ],
+  "F": [
+   0,
+   1
+  ],
+  "T": [
+   1,
+   0
+  ],
+  "S": [
+   1,
+   1
+  ]
+ },
+ "tables": {
+  "neg": {
+   "N": "N",
+   "F": "T",
+   "T": "F",
+   "S": "S"
+  },
+  "kjoin": [
+   "NFTS",
+   "FFSS",
+   "TSTS",
+   "SSSS"
+  ],
+  "kmeet": [
+   "NNNN",
+   "NFNF",
+   "NNTT",
+   "NFTS"
+  ],
+  "tand": [
+   "NFNF",
+   "FFFF",
+   "NFTS",
+   "FFSS"
+  ],
+  "tor": [
+   "NNTT",
+   "NFTS",
+   "TTTT",
+   "TSTS"
+  ]
+ },
+ "units": {
+  "kjoin": "N",
+  "kmeet": "S",
+  "tand": "T",
+  "tor": "F"
+ },
+ "lift_ind": [
+  {
+   "id": "uniform_kmeet_X",
+   "op": "kmeet",
+   "a": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "b": [
+    "1/2",
+    "0",
+    "0",
+    "1/2"
+   ],
+   "out": [
+    "5/8",
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "closed_pnc": [
+    "1/4",
+    "1/4",
+    "1/8"
+   ]
+  },
+  {
+   "id": "uniform_kjoin_X",
+   "op": "kjoin",
+   "a": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "b": [
+    "1/2",
+    "0",
+    "0",
+    "1/2"
+   ],
+   "out": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "5/8"
+   ]
+  },
+  {
+   "id": "uniform_tand_Y",
+   "op": "tand",
+   "a": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "b": [
+    "0",
+    "1/2",
+    "1/2",
+    "0"
+   ],
+   "out": [
+    "1/8",
+    "5/8",
+    "1/8",
+    "1/8"
+   ]
+  },
+  {
+   "id": "uniform_tor_Y",
+   "op": "tor",
+   "a": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+   ],
+   "b": [
+    "0",
+    "1/2",
+    "1/2",
+    "0"
+   ],
+   "out": [
+    "1/8",
+    "1/8",
+    "5/8",
+    "1/8"
+   ]
+  },
+  {
+   "id": "NT_tand_FS",
+   "op": "tand",
+   "a": [
+    "1/2",
+    "0",
+    "1/2",
+    "0"
+   ],
+   "b": [
+    "0",
+    "1/2",
+    "0",
+    "1/2"
+   ],
+   "out": [
+    "0",
+    "3/4",
+    "0",
+    "1/4"
+   ],
+   "closed_pnc": [
+    "1/4",
+    "1",
+    "1/4"
+   ]
+  }
+ ],
+ "filters_k4": {
+  "id": "NT_tand_FS",
+  "order": "truth, up-sets U_t",
+  "x_order": [
+   "F",
+   "N",
+   "S",
+   "T"
+  ],
+  "a": [
+   "1",
+   "1",
+   "1/2",
+   "1/2"
+  ],
+  "b": [
+   "1",
+   "0",
+   "1/2",
+   "0"
+  ],
+  "out": [
+   "1",
+   "0",
+   "1/4",
+   "0"
+  ]
+ },
+ "negation": {
+  "w": [
+   "1/10",
+   "1/5",
+   "3/10",
+   "2/5"
+  ],
+  "neg_w": [
+   "1/10",
+   "3/10",
+   "1/5",
+   "2/5"
+  ],
+  "pnc": [
+   "7/10",
+   "3/5",
+   "2/5"
+  ],
+  "neg_pnc": [
+   "3/5",
+   "7/10",
+   "2/5"
+  ],
+  "delta": "-1/50"
+ },
+ "de_morgan": {
+  "J": {
+   "T,S": "1/2",
+   "N,T": "1/4",
+   "F,N": "1/4"
+  },
+  "tand_J": [
+   "1/4",
+   "1/4",
+   "0",
+   "1/2"
+  ],
+  "neg_tand_J": [
+   "1/4",
+   "0",
+   "1/4",
+   "1/2"
+  ],
+  "J_neg": {
+   "F,S": "1/2",
+   "N,F": "1/4",
+   "T,N": "1/4"
+  },
+  "tor_J_neg": [
+   "1/4",
+   "0",
+   "1/4",
+   "1/2"
+  ]
+ },
+ "commutativity": {
+  "J": {
+   "T,S": "1/2",
+   "N,T": "1/4",
+   "F,N": "1/4"
+  },
+  "op": "tand",
+  "out_J": [
+   "1/4",
+   "1/4",
+   "0",
+   "1/2"
+  ],
+  "out_JT": [
+   "1/4",
+   "1/4",
+   "0",
+   "1/2"
+  ]
+ },
+ "associativity": {
+  "ind": {
+   "op": "tand",
+   "a": [
+    "1/2",
+    "0",
+    "1/2",
+    "0"
+   ],
+   "b": [
+    "0",
+    "0",
+    "1/2",
+    "1/2"
+   ],
+   "c": [
+    "1/2",
+    "1/2",
+    "0",
+    "0"
+   ],
+   "out": [
+    "1/4",
+    "3/4",
+    "0",
+    "0"
+   ]
+  },
+  "joint3": {
+   "op": "tor",
+   "T": {
+    "N,F,T": "1/2",
+    "F,F,S": "1/2"
+   },
+   "out_left": [
+    "0",
+    "0",
+    "1/2",
+    "1/2"
+   ],
+   "out_right": [
+    "0",
+    "0",
+    "1/2",
+    "1/2"
+   ]
+  }
+ },
+ "k7_laws": {
+  "a": [
+   "1/2",
+   "0",
+   "1/2",
+   "0"
+  ],
+  "idempotence": {
+   "kjoin": {
+    "redraw": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   "tor": {
+    "redraw": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   "kmeet": {
+    "redraw": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   "tand": {
+    "redraw": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   }
+  },
+  "absorption": [
+   {
+    "law": "a kjoin (a kmeet u)",
+    "u": "S",
+    "redraw": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "a kmeet (a kjoin u)",
+    "u": "N",
+    "redraw": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "a tor (a tand u)",
+    "u": "T",
+    "redraw": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "a tand (a tor u)",
+    "u": "F",
+    "redraw": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   }
+  ],
+  "distributivity": [
+   {
+    "law": "tand over tor",
+    "Y": "T",
+    "Z": "T",
+    "left": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ],
+    "redraw_right": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse_right": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "tor over tand",
+    "Y": "F",
+    "Z": "F",
+    "left": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ],
+    "redraw_right": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse_right": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "kmeet over kjoin",
+    "Y": "S",
+    "Z": "S",
+    "left": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ],
+    "redraw_right": [
+     "1/4",
+     "0",
+     "3/4",
+     "0"
+    ],
+    "reuse_right": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   },
+   {
+    "law": "kjoin over kmeet",
+    "Y": "N",
+    "Z": "N",
+    "left": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ],
+    "redraw_right": [
+     "3/4",
+     "0",
+     "1/4",
+     "0"
+    ],
+    "reuse_right": [
+     "1/2",
+     "0",
+     "1/2",
+     "0"
+    ]
+   }
+  ],
+  "excluded_middle": {
+   "input": "N",
+   "tor_with_neg": "N"
+  },
+  "explosion": {
+   "input": "S",
+   "tand_with_neg": "S"
+  }
+ },
+ "invalid": [
+  {
+   "id": "shape_3x4",
+   "code": "SHAPE",
+   "call": "lift2(kjoin, JointQuad2(3 rows))"
+  },
+  {
+   "id": "marginal_mismatch",
+   "code": "MARGINAL_MISMATCH",
+   "call": "lift2(kjoin, J_ind of dependence_witness, expect_a=Y)"
+  },
+  {
+   "id": "undetermined_tuple",
+   "code": "UNDETERMINED",
+   "call": "lift2(kjoin, (X, Y)) with X, Y WeightedQuad"
+  },
+  {
+   "id": "undetermined_marginals",
+   "code": "UNDETERMINED",
+   "call": "lift2(tand, (Marginals(1/2,1/2), Marginals(1/2,1/2)))"
+  },
+  {
+   "id": "negative_entry",
+   "code": "NEGATIVE",
+   "J": {
+    "N,N": "5/4",
+    "F,F": "-1/4"
+   }
+  },
+  {
+   "id": "sum_not_one",
+   "code": "SUM",
+   "J": {
+    "N,N": "3/4"
+   }
+  },
+  {
+   "id": "float_entry",
+   "code": "TYPE",
+   "call": "JointQuad2 with entry 0.25 (float)"
+  },
+  {
+   "id": "pair_arity",
+   "code": "ARITY",
+   "call": "declare_independent(a with 3 components, b)"
+  },
+  {
+   "id": "unknown_op",
+   "code": "OP",
+   "call": "lift2(xor, J)"
+  },
+  {
+   "id": "scores_operand",
+   "code": "DOMAIN",
+   "call": "declare_independent(SupportScores(1,1,1,1), b)"
+  }
+ ]
+}
