@@ -27,4 +27,9 @@ Float measurements (no threshold, no claim; contract T8, section 9):
   on both paths; chains n = 16 and 256 faster through transforms in this setting. Not a hardware
   or general speed claim.
 
+Raw float file `float_chains.jsonl.gz` (198 KB) is not in the repository (`.gitignore` excludes
+`*.gz`, as for SVA-02 raw data); its sha256 for both runs is in `e3_runs_sha256.txt` and copies are
+kept outside the repository. Correction R1 (2026-12-23): the first `SHA256SUMS` at `b074b51` listed
+that file although git had not committed it; it is now listed only in `e3_runs_sha256.txt`.
+
 Not claimed: novelty, a float error bound, a speedup. ADR-001 stays PROPOSED.
