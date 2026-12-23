@@ -1,0 +1,279 @@
+{
+  "tier": "fast",
+  "mutants": 17,
+  "protocol_mutants": 12,
+  "applied": 17,
+  "killed": 17,
+  "protocol_killed": 12,
+  "results": [
+    {
+      "id": "M01_wrong_kind_kjoin",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=12)",
+      "failing_tests": [
+        "test_errors.Errors.test_kind",
+        "test_golden.Golden.test_chain3",
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_dependence_counterexample",
+        "test_golden.Golden.test_kind_map_and_normalisers",
+        "test_golden.Golden.test_orientation_counterexamples",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains",
+        "test_witnesses_counts.Witnesses.test_T3_every_wrong_kind_fails_on_some_basis_pair",
+        "test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs"
+      ]
+    },
+    {
+      "id": "M02_wrong_kind_kmeet",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=9)",
+      "failing_tests": [
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_kind_map_and_normalisers",
+        "test_golden.Golden.test_orientation_counterexamples",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains",
+        "test_witnesses_counts.Witnesses.test_T3_every_wrong_kind_fails_on_some_basis_pair",
+        "test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs"
+      ]
+    },
+    {
+      "id": "M03_wrong_kind_tor",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=9)",
+      "failing_tests": [
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_kind_map_and_normalisers",
+        "test_golden.Golden.test_orientation_counterexamples",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains",
+        "test_witnesses_counts.Witnesses.test_T3_every_wrong_kind_fails_on_some_basis_pair",
+        "test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs"
+      ]
+    },
+    {
+      "id": "M04_wrong_kind_tand",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=9)",
+      "failing_tests": [
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_kind_map_and_normalisers",
+        "test_golden.Golden.test_orientation_counterexamples",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains",
+        "test_witnesses_counts.Witnesses.test_T3_every_wrong_kind_fails_on_some_basis_pair",
+        "test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs"
+      ]
+    },
+    {
+      "id": "M05_mobius_sign",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=5, errors=10)",
+      "failing_tests": [
+        "test_errors.Errors.test_sum_and_negative_in_image_domain",
+        "test_golden.Golden.test_cancellation_corner",
+        "test_golden.Golden.test_chain3",
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_dependence_counterexample",
+        "test_golden.Golden.test_image_domain",
+        "test_golden.Golden.test_matrices",
+        "test_golden.Golden.test_zeta_example",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_properties.ImageDomain.test_T4_classification",
+        "test_properties.RoundTrips.test_T1_inverse_on_all_of_Q4",
+        "test_properties.RoundTrips.test_T1_round_trip_on_grid",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains"
+      ]
+    },
+    {
+      "id": "M06_zeta_one_bit_only",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=13, errors=4)",
+      "failing_tests": [
+        "test_golden.Golden.test_cancellation_corner",
+        "test_golden.Golden.test_chain3",
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_dependence_counterexample",
+        "test_golden.Golden.test_matrices",
+        "test_golden.Golden.test_negation_duality",
+        "test_golden.Golden.test_orientation_counterexamples",
+        "test_golden.Golden.test_zeta_example",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_properties.ImageDomain.test_T4_closed_under_product",
+        "test_properties.NegationDuality.test_T6_on_grid",
+        "test_properties.RoundTrips.test_T1_inverse_on_all_of_Q4",
+        "test_properties.RoundTrips.test_T1_round_trip_on_grid",
+        "test_witnesses_counts.Counts.test_T9_binary",
+        "test_witnesses_counts.Counts.test_T9_chains",
+        "test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs"
+      ]
+    },
+    {
+      "id": "M07_no_normaliser_check",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_errors.Errors.test_sum_and_negative_in_image_domain",
+        "test_golden.Golden.test_image_domain"
+      ]
+    },
+    {
+      "id": "M08_no_nonnegative_check",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)",
+      "failing_tests": [
+        "test_errors.Errors.test_sum_and_negative_in_image_domain",
+        "test_golden.Golden.test_image_domain",
+        "test_properties.ImageDomain.test_T4_classification"
+      ]
+    },
+    {
+      "id": "M09_tmul_no_kind_check",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_errors.Errors.test_kind"
+      ]
+    },
+    {
+      "id": "M10_accepts_jointquad2",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_errors.Errors.test_domain",
+        "test_golden.Golden.test_dependence_counterexample"
+      ]
+    },
+    {
+      "id": "M11_duality_identity_permutation",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_golden.Golden.test_negation_duality",
+        "test_properties.NegationDuality.test_T6_on_grid"
+      ]
+    },
+    {
+      "id": "M12_product_of_masses",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1, errors=3)",
+      "failing_tests": [
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_dependence_counterexample",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_witnesses_counts.Counts.test_T9_binary"
+      ]
+    },
+    {
+      "id": "X13_checker_inverse_sign",
+      "file": "checker_transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=7)",
+      "failing_tests": [
+        "test_golden.Golden.test_convolution",
+        "test_golden.Golden.test_image_domain",
+        "test_golden.Golden.test_zeta_example",
+        "test_properties.Convolution.test_T2_grid_pairs",
+        "test_properties.ImageDomain.test_T4_classification",
+        "test_properties.ImageDomain.test_T4_closed_under_product",
+        "test_properties.RoundTrips.test_T1_round_trip_on_grid"
+      ]
+    },
+    {
+      "id": "X14_checker_imports_oracle",
+      "file": "checker_transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_checker_audit.CheckerAudit.test_real_checker_passes_all_layers"
+      ]
+    },
+    {
+      "id": "X15_family_of_one_accepted",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=1)",
+      "failing_tests": [
+        "test_errors.Errors.test_arity_type"
+      ]
+    },
+    {
+      "id": "X16_dual_kind_identity",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=2)",
+      "failing_tests": [
+        "test_golden.Golden.test_negation_duality",
+        "test_properties.NegationDuality.test_T6_on_grid"
+      ]
+    },
+    {
+      "id": "X17_reduce_drops_last_operand",
+      "file": "transform.py",
+      "applied": true,
+      "exit": 1,
+      "killed": true,
+      "summary": "FAILED (failures=3)",
+      "failing_tests": [
+        "test_golden.Golden.test_chain3",
+        "test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant",
+        "test_witnesses_counts.Counts.test_T9_chains"
+      ]
+    }
+  ]
+}

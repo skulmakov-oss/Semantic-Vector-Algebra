@@ -27,9 +27,15 @@ Float measurements (no threshold, no claim; contract T8, section 9):
   on both paths; chains n = 16 and 256 faster through transforms in this setting. Not a hardware
   or general speed claim.
 
-Raw float file `float_chains.jsonl.gz` (198 KB) is not in the repository (`.gitignore` excludes
-`*.gz`, as for SVA-02 raw data); its sha256 for both runs is in `e3_runs_sha256.txt` and copies are
-kept outside the repository. Correction R1 (2026-12-23): the first `SHA256SUMS` at `b074b51` listed
-that file although git had not committed it; it is now listed only in `e3_runs_sha256.txt`.
+Raw float file: committed in review R2 as `e3_float_chains.jsonl.gz` (198 148 bytes, run-a copy, byte-identical to
+run-b; sha256 of both runs in `e3_runs_sha256.txt`). Provenance in `e3_raw_provenance.md`; check with
+`python3 -I -B experiments/sva03/verify_e3_raw.py` (hash, strict schema, recomputation, refusal when missing).
+
+Earlier history: at b074b51 the file was left out of git by the `*.gz` rule while `SHA256SUMS` listed it;
+correction R1 (0cc41e5) removed that entry; review R2 commits the file itself.
+
+Review R2 receipts (`review-R2/`, exact tree 75232503dbbcde3d3cb51560df9a8d76789f2b30): full suite 31/31,
+mutants 17/17 (12/12 contract), raw verifier OK, negative checks 81/81 on two runs that are equal apart from
+temporary paths (sections A-E: the 61 cases of the external review package, unchanged; section F: 20 raw-file cases).
 
 Not claimed: novelty, a float error bound, a speedup. ADR-001 stays PROPOSED.
