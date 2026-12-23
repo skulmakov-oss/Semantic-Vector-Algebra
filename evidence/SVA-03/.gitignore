@@ -1,0 +1,2 @@
+# Scoped exception to the repository-wide *.gz rule: the raw E3 float file is committed evidence.
+!e3_float_chains.jsonl.gz
