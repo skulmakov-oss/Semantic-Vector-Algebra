@@ -1,0 +1,154 @@
+# SVA-04 proofs (contract `docs/spec/SVA-04-CONTRACT.md`)
+
+Notation as in SVA-02/SVA-03: states N, F, T, S, index 2t + f; C_op[k, i, j] = 1 iff i ∘ j = k; P the
+negation permutation; Z = Z_κ, M = M_κ = Z⁻¹ for a kind κ; ⊙ the pointwise product; 1 = (1, 1, 1, 1);
+|·|₁, |·|_∞ vector norms, ‖·‖_∞ the induced matrix norm (maximum absolute row sum). Nothing here is new
+(prior art in the contract preamble); the proofs fix conventions and constants for this algebra.
+
+## D1. Linear maps
+
+neg(w) = P w, L-joint(J)_k = Σ_{i,j} C_op[k, i, j] J[i, j], zeta(w) = Z w, mobius(g) = M g are linear on
+ℚ⁴ (ℚ¹⁶ for J), so each derivative is the constant matrix of the map and each VJP its transpose:
+⟨ū, L x⟩ = ⟨Lᵀ ū, x⟩. QED.
+
+## D2. L-ind
+
+f(a, b)_k = Σ_{i,j} C_op[k, i, j] a_i b_j is bilinear. Fixing b, a ↦ f(a, b) is linear with matrix
+A_b[k, i] = Σ_j C_op[k, i, j] b_j; fixing a, b ↦ f(a, b) is linear with B_a[k, j] = Σ_i C_op[k, i, j] a_i.
+Bilinearity gives, for all u, v, h:
+f(a + h u, b + h v) = f(a, b) + h (f(u, b) + f(a, v)) + h² f(u, v) = f(a, b) + h (A_b u + B_a v) + h² f(u, v).
+Central difference: [f(+h) − f(−h)] / 2h = A_b u + B_a v exactly (the h⁰ and h² terms cancel).
+Forward difference: [f(+h) − f(a, b)] / h = A_b u + B_a v + h f(u, v). Bound: |f(u, v)_k| ≤
+Σ_{i,j} C_op[k, i, j] |u_i| |v_j| ≤ Σ_{i,j} |u_i| |v_j| = |u|₁ |v|₁, because each (i, j) contributes to one k.
+VJP: ā = A_bᵀ ū, ā_i = Σ_k Σ_j C_op[k, i, j] b_j ū_k = Σ_j b_j ū_{i∘j}; symmetrically b̄_j = Σ_i a_i ū_{i∘j}.
+QED.
+
+## D3. Transform-path derivative
+
+SVA-03 T2 holds on all of ℚ⁴, not only on the simplex: both sides of Z(f(a, b)) = Z a ⊙ Z b are
+bilinear in (a, b), and on basis pairs Z e_{i∘j}(x) = [i ∘ j ⪯ x] = [i ⪯ x][j ⪯ x] = (Z e_i ⊙ Z e_j)(x),
+where ⪯ is the relation of κ = kind_of(op) (for a join, i ∘ j ⪯ x iff both are ⪯ x; for a meet with an
+`up` kind, i ∘ j ⪰ x iff both are ⪰ x; SVA-03 PROOFS T2). Hence f(a, b) = M (Z a ⊙ Z b) =
+M diag(Z b) Z a for all a, so the linear map a ↦ f(a, b) has matrix M diag(Z b) Z = A_b; by symmetry of
+⊙, M diag(Z a) Z = B_a. With the wrong kind the basis identity fails (SVA-03 T3), so the matrices differ;
+golden `transform_wrong_kind` lists one witness per op. QED.
+
+## D4. Chain rule for reductions
+
+reduce_ind(a_1, …, a_n) = M (⊙_j Z a_j) is multilinear; fixing all operands but a_k it is
+a_k ↦ M diag(⊙_{j≠k} Z a_j) Z a_k, linear, giving `jac_reduce`. The left fold Y_1 = a_1,
+Y_m = f(Y_{m−1}, a_m) equals reduce_ind as a polynomial on (ℚ⁴)ⁿ (D3 applied at every step, Z Y_m =
+Z Y_{m−1} ⊙ Z a_m). Chain rule on the fold: ∂Y_m/∂Y_{m−1} = A_{a_m}, ∂Y_m/∂a_m = B_{Y_{m−1}} (D2), and
+a_m enters Y_n only through Y_m, so ∂Y_n/∂a_m = A_{a_n} ⋯ A_{a_{m+1}} B_{Y_{m−1}} (m ≥ 2), and
+∂Y_n/∂a_1 = A_{a_n} ⋯ A_{a_2}. The product ⊙_{j≠k} is commutative, so `jac_reduce(k)` does not depend on
+the order of the other operands. VJP: transpose, Zᵀ diag(⊙_{j≠k} Z a_j) Mᵀ ū. QED.
+
+## D5. Tangent closure
+
+Each (i, j) has exactly one k with C_op[k, i, j] = 1, so Σ_k f(a, b)_k = Σ_{i,j} a_i b_j = (Σ a)(Σ b).
+Column sums: (1ᵀ A_b)_i = Σ_k Σ_j C_op[k, i, j] b_j = Σ_j b_j = Σ b, which is 1 for admissible b; likewise
+1ᵀ B_a = (Σ a) 1ᵀ. So 1ᵀ A_b u = Σ u = 0 for u ∈ T, and A_bᵀ (c 1) = c (1ᵀ A_b)ᵀ = c 1. For `jac_reduce`:
+1ᵀ M diag(d) Z = (Π_{j≠k} Σ a_j) 1ᵀ, because Σ_k reduce_ind_k = Π_j Σ a_j (induction on the fold), which is
+1 on the simplex. P is a permutation: 1ᵀ P = 1ᵀ. For the square parameterisation,
+Σ_i (2θ_j / S)(δ_ij − p_i) = (2θ_j / S)(1 − Σ_i p_i) = 0. QED.
+
+## D6. Vanishing and saturation
+
+Fix κ = kind_of(op), τ its normalising coordinate (top of the order for `down`, bottom for `up`), and
+e_τ the absorbing state (S, N, T, F for kjoin, kmeet, tor, tand: e_τ ∘ x = e_τ). For admissible a_j:
+(Z a_j)(τ) = 1 and 0 ≤ (Z a_j)(x) ≤ ρ_j ≤ 1 for x ≠ τ. Also Z e_τ = e_τ as a coordinate vector
+([τ ⪯ x] holds only at x = τ).
+
+Value: Π_j Z a_j − Z e_τ vanishes at τ and has entries in [0, Π_j ρ_j] elsewhere, so
+|reduce_ind − e_τ|_∞ = |M (Π_j Z a_j − Z e_τ)|_∞ ≤ ‖M‖_∞ Π_j ρ_j = 4 Π_j ρ_j (‖M‖_∞ = 4, SVA-03 T8).
+
+Gradient: for u ∈ T, (Z u)(τ) = Σ u = 0. With d = ⊙_{j≠k} Z a_j, (d ⊙ Z u)(τ) = 0 and
+|(d ⊙ Z u)(x)| ≤ (Π_{j≠k} ρ_j) |(Z u)(x)| for x ≠ τ, so |jac_reduce(k) u|_∞ ≤ 4 (Π_{j≠k} ρ_j)
+max_{x≠τ} |(Z u)(x)|; Z has 0/1 entries, so |(Z u)(x)| ≤ |u|₁.
+
+kjoin value of ρ: (Z_k↓ w)(N) = w_N, (F) = w_N + w_F, (T) = w_N + w_T; maximum w_N + max(w_F, w_T) =
+1 − w_S − min(w_F, w_T).
+
+Decay witness (kjoin): a_j = (1 − s) e_N + s e_S gives Z a_j = (1 − s, 1 − s, 1 − s, 1), d = (c, c, c, 1)
+with c = (1 − s)^{n−1}. u = e_N − e_S: Z u = (1, 1, 1, 0), d ⊙ Z u = c (1, 1, 1, 0), and Möbius gives
+w_N = c, w_F = c − c = 0, w_T = 0, w_S = 0 − c − c + c = −c, so jac_reduce(k) u = c u, |·|_∞ = (1 − s)^{n−1}
+= ρ^{n−1}: the geometric rate is attained (up to the constant 4 |u|₁ / |u|_∞ = 8 of the bound).
+
+No-decay witness (kjoin): a_j = (1 − p) e_N + p e_F gives Z a_j = (1 − p, 1, 1 − p, 1), so ρ_j = 1, and
+d = (q, 1, q, 1), q = (1 − p)^{n−1}. u = e_F − e_T: Z u = (0, 1, −1, 0), d ⊙ Z u = (0, 1, −q, 0), Möbius:
+(0, 1, −q, −1 + q), |·|_∞ = 1 for every n.
+
+Other ops: σ: N ↔ S, F ↔ T reverses ≤_k (kjoin(σx, σy) = σ kmeet(x, y)); φ: (t, f) ↦ (t, 1 − f) maps ≤_k
+onto ≤_t (kjoin ↦ tor). Conjugating by these permutations carries both witnesses to kmeet (σ), tor (φ)
+and tand (φσ), with the same constants; golden `vanishing` lists all four. QED.
+
+## D7. Dependent inputs
+
+Reuse a ∘ a is the distribution of X ∘ X with X ~ a, i.e. L-joint of J = diag(a): f(a)_k = Σ_i C_op[k, i, i] a_i,
+linear, Jacobian D_op[k, i] = C_op[k, i, i]. Each op is a lattice operation, hence idempotent (i ∘ i = i),
+so D_op = I. The L-ind map at (a, a) has derivative A_a + B_a (product rule, D2), the derivative of an
+independent copy, not of the reused variable. Witness a = (¼, ¼, ¼, ¼): for kjoin
+A_a[k, i] = #{j : i ⊕ j = k} / 4, and A_a + B_a ≠ I (golden `dependence_witness`, all ops). Marginals do
+not determine a coupling (SVA-01 marginal-loss example; SVA-02 §4), so no derivative with respect to
+marginals is defined without one: `UNDETERMINED`. QED.
+
+## D8. Parameterisations
+
+Square: p_i = θ_i² / S, S = Σ θ_j² > 0. p ≥ 0, Σ p = 1. Over ℝ, θ = (√p_i) reaches every p; rational θ
+gives every point whose masses are, up to one common factor, rational squares, which is dense and
+contains the vertices (θ = e_i) and edge midpoints (θ = e_i + e_j). Derivative:
+∂p_i/∂θ_j = (2 θ_i δ_ij S − θ_i² · 2 θ_j) / S² = (2 θ_j / S)(δ_ij − p_i). Null direction θ:
+Σ_j (2 θ_j² / S)(δ_ij − p_i) = 2 p_i − 2 p_i = 0 (scaling θ leaves p unchanged). If θ_i = 0, column i is 0,
+so for every loss the VJP component i is Σ_r p̄_r · 0 = 0: an exactly zero mass is a stationary
+coordinate and no gradient step on θ revives it.
+
+Softmax: p = exp θ / Σ exp θ. ∂p_i/∂θ_j = p_i (δ_ij − p_j), J = diag(p) − p pᵀ. Row i absolute sum:
+p_i (1 − p_i) + p_i Σ_{j≠i} p_j = 2 p_i (1 − p_i) ≤ ½. If max_i p_i = p_m ≥ 1 − ε: row m gives
+2 p_m (1 − p_m) ≤ 2 ε; every other row has p_i ≤ 1 − p_m ≤ ε, giving 2 p_i (1 − p_i) ≤ 2 ε. So
+‖J‖_∞ ≤ 2 ε: gradients through softmax vanish near vertices; p > 0 always, so vertices and edges are
+unreachable. These are identities in p, testable on rational p. QED.
+
+## D9. Losses and projection
+
+Brier: L = ½ Σ (w_i − t_i)², ∇L = w − t; on the simplex |w_i − t_i| ≤ 1. Log loss: L = −log w_t,
+∂L/∂w_t = −1 / w_t, unbounded as w_t → 0, undefined at 0.
+
+Projection (Held–Wolfe–Crowder; Michelot; Duchi et al.): sort v decreasingly, u_1 ≥ … ≥ u_4; let
+r* = max{r : u_r − (Σ_{i≤r} u_i − 1)/r > 0} (r = 1 always qualifies), λ = (Σ_{i≤r*} u_i − 1)/r*,
+w = max(v − λ 1, 0). All steps are rational. KKT of min ½|w − v|² s.t. w ≥ 0, Σ w = 1: Σ w = 1,
+w_i > 0 ⇒ v_i − w_i = λ, w_i = 0 ⇒ v_i ≤ λ; these hold by construction and characterise the unique
+minimiser (strictly convex objective, convex feasible set). For admissible v, λ = 0 and w = v
+(idempotence). project_simplex(w − η g) is admissible by construction for any rational η. QED.
+
+## D10. Float bound for the frozen Jacobian algorithm
+
+Model (Higham, ch. 2–3): for normal results fl(x op y) = (x op y)(1 + δ), |δ| ≤ u; products of m factors
+(1 + δ_i)^{±1} equal 1 + θ_m with |θ_m| ≤ γ_m; γ_a + γ_b + γ_a γ_b ≤ γ_{a+b}. Additions and subtractions
+whose result is subnormal are exact; a multiplication with a subnormal result satisfies
+fl(xy) = xy + η, |η| ≤ η_min (η_min = 2⁻¹⁰⁷⁵ in float64, 2⁻¹⁵⁰ in float32). Float32 emulation: an
+exact double result of +, −, × of two float32 numbers rounded once to float32 equals the correctly
+rounded float32 result (53 ≥ 2 · 24 + 2).
+
+Algorithm: z_j = fast zeta of a_j (two passes of additions); d_x = ẑ_{j1}(x) ẑ_{j2}(x) ⋯ (all j ≠ k in
+increasing order, n − 2 multiplications); column c = fast Möbius of v = d̂ ⊙ Z e_c (multiplication by a
+0/1 entry is exact).
+
+Step 1 (zeta). Every coordinate of z_j is a sum of nonnegative inputs, each passing through at most two
+roundings, so ẑ_j(x) = z_j(x)(1 + θ_2), and z_j(x) ≤ s_j.
+
+Step 2 (product), no underflow: d̂_x = Π_{j≠k} z_j(x) (1 + θ_2)^{n−1} (1 + θ_{n−2}) = d_x (1 + θ_{3n−4}),
+so |d̂_x − d_x| ≤ γ_{3n−4} d_x and d_x ≤ Π_{j≠k} s_j ≤ Q.
+With underflow: let the first partial product rounded below N_min occur at step m. Before it the relative
+model holds; at it, the computed partial p̂ < N_min, so the exact partial p ≤ (p̂ + η_min)/(1 − γ_{3n})
+< 2 N_min. Every remaining factor is ≤ max(1, s_j)(1 + γ_2), and every later multiplication adds at most
+η_min, so both d_x and d̂_x are at most 2 N_min Q (1 + γ_{3n}) + n η_min Q ≤ 3 N_min Q for n ≤ 256
+(n η_min ≤ 2⁻¹⁶ N_min in both formats), and |d̂_x − d_x| ≤ 3 N_min Q.
+
+Step 3 (Möbius). Entry r of the column is Σ_x M[r, x] v_x with at most four nonzero terms, each passing
+through at most two roundings: |fl − Σ_x M[r, x] v̂_x| ≤ γ_2 Σ_x |v̂_x| (subnormal additions exact).
+Hence |fl(J_k)[r, c] − J_k[r, c]| ≤ Σ_x |M[r, x]| Z[x, c] (|d̂_x − d_x| + γ_2 d̂_x) ≤ 4 Q (γ_{3n−4} + γ_2
+(1 + γ_{3n−4})) + 4 · 3 N_min Q (1 + γ_2) ≤ 4 Q (γ_{3n} + 3 N_min) after absorbing γ_2 · 3 N_min into
+γ_{3n} Q's slack (γ_{3n−2} ≤ γ_{3n} − 2u and 12 γ_2 N_min < 8 u Q). QED.
+
+Remark. The bound concerns the Jacobian for given float operands. The error of rounding exact operands
+to float, and of float finite differences, is measured in E4, not bounded here.

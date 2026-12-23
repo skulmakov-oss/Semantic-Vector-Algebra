@@ -1,0 +1,244 @@
+# SVA-04 — Differentiable logical operations: frozen contract
+
+Status: FROZEN before implementation (branch `research/sva-04-differentiable`).
+Base: `main` @ `91b25b5` (SVA-03 transforms merged on OWNER word, 2026-12-23).
+Roadmap item SVA-04 of issue #1. Implementation (oracle, checker, tests, E4) starts only after OWNER
+review of this contract and an explicit OWNER GO (§10 gate 0). Any later change to this file is a
+dated amendment in §12, never a silent edit.
+
+Depends on: SVA-01 domains (`WeightedQuad`; ADR-001 PROPOSED, not frozen here), SVA-02 lifts
+(ADR-002 ACCEPTED) and SVA-03 transforms (ADR-003 ACCEPTED). No change to SVA-01, SVA-02, SVA-03, their
+evidence or the Semantic quad.
+
+Prior art, cited in every SVA-04 artifact. Nothing below is claimed as new: derivatives of multilinear
+maps and the chain rule; the softmax Jacobian diag(p) − p pᵀ; the square ("Hadamard") parameterisation
+p = θ ⊙ θ / |θ|²; Euclidean projection onto the simplex (Held, Wolfe, Crowder 1974; Michelot 1986;
+Duchi, Shalev-Shwartz, Singer, Chandra, ICML 2008); rounding-error analysis with γ_m = m u / (1 − m u)
+(Higham, "Accuracy and Stability of Numerical Algorithms", 2nd ed., 2002, ch. 3); the lifts and
+transforms of SVA-02/SVA-03 with their own prior art (Klein, Majer, Rafiee Rad, arXiv:2003.07408;
+Rota 1964; Yates 1937; Björklund et al. 2007). SVA-MODEL-v0 §5 already states the derivative of a lift
+with respect to one operand; SVA-04 fixes conventions, domains, limits and error bounds for it.
+
+## 1. Question
+
+What are the exact Jacobians and vector-Jacobian products of the SVA-02 lifts and SVA-03 transforms,
+under which convention do they hold on the simplex and at its boundary, how do they behave under
+parameterisation, repeated join/meet, dependent inputs and floating point, and where do they fail?
+
+## 2. Derivative convention
+
+1. Every map here is the restriction to admissible inputs of a polynomial map on ℚ⁴ (or ℚ¹⁶ for a
+   coupling): `neg`, L-joint, `zeta`, `mobius` are linear; L-ind and `tmul` bilinear; `reduce_ind` of
+   n operands multilinear. "The Jacobian" is the derivative of that polynomial extension (the ambient
+   derivative). It exists at every point, including vertices and edges of the simplex.
+2. Tangent space of the simplex: T = {u ∈ ℚ⁴ : Σ u = 0}. Directional derivatives along the simplex are
+   the ambient Jacobian applied to u ∈ T; at a boundary point only directions in the tangent cone
+   (u_i ≥ 0 where w_i = 0) stay admissible, and the derivative along them is one-sided. The ambient
+   Jacobian is reported unchanged; no clipping.
+3. Gradients: for a scalar loss L of an output, the ambient gradient with respect to an operand is
+   the VJP Jᵀ ∇L. The simplex gradient is its Euclidean projection onto T, Π_T(g) = g − (Σ g / 4) 1.
+   A constrained step is a separate operator (Euclidean projection onto the simplex, §4.12); it is
+   not differentiated.
+4. Smooth expected operations only. Derivatives are of the distribution-level maps on `WeightedQuad`
+   and couplings. Discrete execution (a `Quad` state, a sampled outcome, an argmax) has no derivative
+   in this contract; the API refuses it (`DOMAIN`). No straight-through or surrogate gradient.
+5. Exactness: the oracle computes in `int` / `Fraction` only. Float derivatives exist only inside E4
+   (§9), with the a-priori bound D10 for the frozen float algorithm and measurement otherwise.
+
+## 3. Type domains
+
+SVA-01/02/03 domains reused unchanged. New domains, separate types, no implicit conversion:
+
+| Domain | Carrier | Admissible iff | Meaning |
+|---|---|---|---|
+| `Direction` | v ∈ ℚ⁴ | exact entries, any sign, no sum constraint | a tangent or cotangent vector; never a distribution |
+| `Jacobian` | (map, wrt, rows), rows ∈ ℚ^{4×m} | built only by this API | derivative of one named map with respect to one named input |
+| `SqParam` | θ ∈ ℚ⁴ | exact entries, θ ≠ 0 | parameter of the square parameterisation |
+
+`Direction` is built only by `direction(values)`; `Jacobian` only by the functions of §4 (direct
+construction is `DOMAIN`). A `WeightedQuad` is not accepted where a `Direction` is required, nor the
+reverse. Floats are not accepted (SVA-01 §4).
+
+## 4. Operations (exact oracle, module `diff.py`)
+
+1. `jac_neg() -> Jacobian`: the permutation matrix P.
+2. `jac_joint(op) -> Jacobian`: 4 × 16 matrix, entry [k, 4 i + j] = C_op[k, i, j], derivative of
+   L-joint with respect to the coupling J.
+3. `jac_ind(op, x: IndependentPair) -> (Jacobian, Jacobian)`: A_b[k, i] = Σ_j C_op[k, i, j] b_j
+   (with respect to a) and B_a[k, j] = Σ_i C_op[k, i, j] a_i (with respect to b).
+4. `jvp_ind(op, x, u: Direction, v: Direction) -> Direction` = A_b u + B_a v.
+5. `vjp_ind(op, x, ubar: Direction) -> (Direction, Direction)` = (A_bᵀ ū, B_aᵀ ū), i.e.
+   ā_i = Σ_j b_j ū_{i∘j}, b̄_j = Σ_i a_i ū_{i∘j}.
+6. `jac_zeta(kind) -> Jacobian` = Z_kind; `jac_mobius(kind) -> Jacobian` = M_kind.
+7. `jac_tmul(g, h: Transformed) -> (Jacobian, Jacobian)` = (diag h, diag g); same kind (`KIND`).
+8. `jac_ind_transform(op, x: IndependentPair) -> (Jacobian, Jacobian)` = (M diag(Z b) Z, M diag(Z a) Z)
+   with Z, M of `kind_of(op)`: the transform-path derivative.
+9. `jac_reduce(op, fam: IndependentFamily, k) -> Jacobian` = M diag(⊙_{j≠k} Z a_j) Z, 0 ≤ k < n.
+10. `vjp_reduce(op, fam, ubar) -> tuple of n Direction`, entry k = Zᵀ diag(⊙_{j≠k} Z a_j) Mᵀ ū.
+11. `jac_reuse(op, a: WeightedQuad) -> Jacobian`: derivative of a ↦ `lift2(op, couple_diagonal(a))`,
+    the constant matrix D_op[k, i] = C_op[k, i, i].
+12. `project_simplex(v: Direction) -> WeightedQuad`: Euclidean projection (exact, sort and threshold).
+13. `tangent_project(g: Direction) -> Direction` = g − (Σ g / 4) 1.
+14. `sq_param(theta) -> SqParam`; `sq_weights(t: SqParam) -> WeightedQuad`, p_i = θ_i² / S, S = Σ θ_j²;
+    `jac_sq(t) -> Jacobian`, entry [i, j] = (2 θ_j / S)(δ_ij − p_i); `vjp_sq(t, pbar) -> Direction`.
+15. `brier(w, target: WeightedQuad) -> Fraction` = ½ Σ (w_i − t_i)²; `grad_brier(w, target) -> Direction`
+    = w − t.
+
+Softmax and the log loss are not part of the exact API (exp and log are not rational); they appear
+in E4 only, as float measurement, and in D8/D9 as exact statements about their Jacobians as functions
+of p.
+
+## 5. Invalid input policy
+
+Reused codes only (`ARITY`, `TYPE`, `NEGATIVE`, `SUM`, `DOMAIN`, `OP`, `KIND`, `UNDETERMINED`); no new
+code. `direction`: wrong length → `ARITY`; float, bool, None, string → `TYPE`. `sq_param`: θ = 0 →
+`DOMAIN`. `jac_reduce`: k outside 0..n−1 or not an int → `DOMAIN`. `jac_ind`, `jvp_ind`, `vjp_ind`,
+`jac_ind_transform`: a `JointQuad2` → `DOMAIN` (use `jac_joint`; values do not declare independence),
+a pair of `WeightedQuad` or any `Marginals` → `UNDETERMINED` (a derivative with respect to marginals
+needs a coupling model), a discrete `Quad` / str → `DOMAIN`. A `WeightedQuad` where a `Direction` is
+required, or the reverse → `DOMAIN`. Direct construction of `Jacobian` or `SqParam` → `DOMAIN`.
+`brier` with a target that is not a `WeightedQuad` → `DOMAIN`. No clipping, rounding or renormalisation.
+
+## 6. Hypotheses (D) and falsification criteria
+
+Evidence class in brackets (METHODOLOGY.md). Proofs in `proofs/SVA-04/PROOFS.md`. C_op, P, Z, M are
+the frozen SVA-02/SVA-03 tables and matrices.
+
+- D1 [theorem + exact test] Linear maps: J(neg) = P, J(L-joint) = C_op as 4 × 16, J(zeta) = Z,
+  J(mobius) = M, all constant; each VJP is the transpose. F: any mismatch with the checker.
+- D2 [theorem + exact test] L-ind: the Jacobians are A_b and B_a (§4.3) and, for all a, b, u, v ∈ ℚ⁴
+  and h ∈ ℚ, f(a + h u, b + h v) = f(a, b) + h (A_b u + B_a v) + h² f(u, v), where f is the bilinear
+  extension. Hence the central difference (f(+h) − f(−h)) / 2h equals the JVP exactly for every h ≠ 0,
+  and the forward difference errs by exactly h f(u, v), |f(u, v)|_∞ ≤ |u|₁ |v|₁. VJP adjointness
+  ⟨ū, J u⟩ = ⟨Jᵀ ū, u⟩ holds exactly. F: any mismatch with the checker or with exact differences.
+- D3 [theorem + exact test] Transform-path derivative: M diag(Z b) Z = A_b and M diag(Z a) Z = B_a for
+  every a, b ∈ ℚ⁴ when Z, M are of `kind_of(op)`. With the wrong kind the identity fails (frozen
+  witnesses, golden `transform_wrong_kind`). F: any mismatch, or a witness that holds.
+- D4 [theorem + exact test] Chain rule for reductions: for a declared independent family,
+  `jac_reduce(op, fam, k)` equals the chain-rule product of SVA-02 L-ind Jacobians along the left fold
+  Y_1 = a_1, Y_m = Y_{m−1} ∘ a_m (operands numbered from 1 here, from 0 in the API):
+  ∂Y_n/∂a_m = A_{a_n} ⋯ A_{a_{m+1}} B_{Y_{m−1}} for m ≥ 2 and ∂Y_n/∂a_1 = A_{a_n} ⋯ A_{a_2}; it is
+  invariant under permuting the other operands; `vjp_reduce` is its transpose. F: any mismatch with
+  the fold, the checker, or under permutation.
+- D5 [theorem + exact test] Tangent closure: Σ_k f(a, b)_k = (Σ a)(Σ b) for L-ind, so at admissible
+  a, b: 1ᵀ A_b = 1ᵀ, 1ᵀ B_a = 1ᵀ, J maps T to T, and a cotangent c 1 pulls back to c 1 (no tangent
+  component). The same holds for `jac_reduce` and `jac_neg`; for `jac_sq`: Σ_i ∂p_i/∂θ_j = 0. F: any
+  mismatch.
+- D6 [theorem + exact test] Vanishing and saturation under repeated ops. Let τ be the normalising
+  coordinate of κ = kind_of(op) and e_τ the absorbing state of op (S for kjoin, N for kmeet, T for tor,
+  F for tand); ρ_j = max_{x ≠ τ} (Z_κ a_j)(x) (for kjoin ρ_j = 1 − w_S − min(w_F, w_T)). For a declared
+  independent family: |reduce_ind − e_τ|_∞ ≤ 4 Π_j ρ_j, and for every tangent u,
+  |jac_reduce(k) u|_∞ ≤ 4 (Π_{j≠k} ρ_j) max_{x≠τ} |(Z_κ u)(x)| ≤ 4 (Π_{j≠k} ρ_j) |u|₁. Rate witness
+  (golden `vanishing.decay`): kjoin, every a_j = (1 − s) e_N + s e_S, u = e_N − e_S: jac_reduce(k) u =
+  (1 − s)^{n−1} u exactly. Non-vanishing witness (golden `vanishing.no_decay`): kjoin, every
+  a_j = (1 − p) e_N + p e_F, u = e_F − e_T: |jac_reduce(k) u|_∞ = 1 for every n. So gradients vanish
+  geometrically, and the value saturates at the absorbing state, exactly when the ρ_j are bounded
+  below 1; they do not when an operand family keeps some ρ_j = 1. F: a measured value exceeds the
+  bound, or a witness differs.
+- D7 [theorem + counterexample test] Dependent inputs: reuse a ∘ a is `lift2(op, couple_diagonal(a))`,
+  linear in a with Jacobian D_op[k, i] = C_op[k, i, i], which is I for all four ops (each op is
+  idempotent on the discrete quad); the L-ind product rule at (a, a), A_a + B_a, is a different matrix
+  (golden `dependence_witness`, a = (¼, ¼, ¼, ¼), every op).
+  A derivative with respect to marginals alone is `UNDETERMINED`. F: an API path returns A_a + B_a for
+  a reused variable, or any derivative for marginals only.
+- D8 [theorem + exact test] Parameterisations. Square: p = θ ⊙ θ / S maps ℝ⁴ \ {0} onto the whole
+  simplex and rational θ onto a dense set of rational points that contains every vertex and every
+  edge midpoint; its Jacobian is (2 θ_j / S)(δ_ij − p_i), θ is always a null direction,
+  and θ_i = 0 makes column i zero: a mass that is exactly zero receives zero gradient for every loss.
+  Softmax (float only): J = diag(p) − p pᵀ, ‖J‖_∞ = max_i 2 p_i (1 − p_i) ≤ ½, and ≤ 2ε whenever
+  max_i p_i ≥ 1 − ε (saturation at vertices); vertices are unreachable (p > 0). The softmax statements
+  are exact identities in p and are tested on rational p; the float softmax is measured in E4.
+  F: any mismatch; a gradient step moves a zero square-parameterised mass.
+- D9 [theorem + exact test] Losses and projection. Brier loss ½|w − t|² has gradient w − t, bounded by
+  1 on the simplex; the log loss −log w_t has gradient −e_t / w_t, unbounded as w_t → 0 and undefined
+  at w_t = 0 (failure case, not part of the exact API). `project_simplex` returns an admissible point,
+  is idempotent on the simplex and satisfies the KKT conditions exactly; a projected step
+  project_simplex(w − η g) is admissible for every rational η ≥ 0. F: any violation.
+- D10 [theorem, float bound + test] For the frozen float algorithm of E4 (§9: float zeta by the fast
+  passes, coordinatewise product over j ≠ k in increasing j, column c = fast Möbius of d ⊙ Z e_c, every
+  operation rounded to nearest in float64, or in float32 via `struct` 'f', which is correctly rounded
+  for +, −, × of float32 values), n ≤ 256, and float operands a_j with nonnegative entries and exact
+  sums s_j = Σ a_j: max_{r,c} |fl(J_k)[r, c] − J_k[r, c]| ≤ 4 Q (γ_{3n} + 3 N_min), with J_k the exact
+  Jacobian at the same float inputs, Q = Π_{j≠k} max(1, s_j), γ_m = m u / (1 − m u), u = 2⁻⁵³ and
+  N_min = 2⁻¹⁰²² (float64) or u = 2⁻²⁴ and N_min = 2⁻¹²⁶ (float32). The N_min term covers underflow of
+  long products. F: any measured entry exceeds the bound.
+
+## 7. Evaluation paths compared
+
+| path | used for | shares code with the oracle |
+|---|---|---|
+| analytic Jacobians and VJPs (oracle `diff.py`) | all D | — |
+| transform-path Jacobian (oracle, §4.8–4.10) | D3, D4 | SVA-03 passes |
+| chain-rule product of L-ind Jacobians along the fold (oracle test helper) | D4 | SVA-02 tables |
+| exact finite differences on SVA-02 `lift2` / SVA-03 `reduce_ind` | D2, D4, D7 | evaluation only |
+| independent checker: forward-mode dual numbers over `Fraction` (§8) | all D | none |
+| float paths (E4) | D10 bound, measurements | none of the exact code |
+
+No existing automatic differentiation package is installed (checked 2026-12-23: no torch, jax,
+autograd); installing one needs OWNER approval and is not part of this contract. The dual-number
+checker is the independent automatic differentiation path.
+
+## 8. Independent checker (gate 3)
+
+New module `checker_diff.py`, separate from the oracle, sharing no helper, table or fixture with it or
+with SVA-02/03 code. It implements dual numbers (value, tangent) over `Fraction`, evaluates each map
+from its own bit rules (for lifts) or order predicates (for transforms), seeds one input coordinate at
+a time to obtain each Jacobian column, and obtains VJPs by adjointness from those columns. Square
+parameterisation and Brier loss are evaluated in dual numbers from their definitions. It must reproduce
+golden `jacobians` and every witness. Separation audited as in SVA-03 (static allowlist {fractions},
+runtime import/open trap, substitution with a poisoned oracle and fixture, smuggling controls).
+Disagreement is HOLD.
+
+## 9. Experiment E4 (frozen before execution)
+
+- Basis and vertices: 16 vertex pairs × 4 ops: `jac_ind`, `jac_ind_transform`, `vjp_ind` against the
+  checker and exact central differences (h = 1).
+- Grid: all w with entries k/6 (84 points); all ordered pairs × 4 ops (28 224 cases): D2 and D3 against
+  the checker and exact central differences; forward-difference error equal to h f(u, v) for h = 1/7 and
+  seeded u, v ∈ T; adjointness with seeded ū; D5 sums.
+- Near-zero masses: w_ε = (1 − 3ε, ε, ε, ε) and its images under the 4 permutations that put the large
+  mass on each state, ε = 10^−j, j = 1..12, paired with every grid point, 4 ops: D2, D3 exact.
+- Chains (exact): seeds 20261222, 20261223, 20261224; per seed, op and n ∈ {2, 4, 8, 16, 32}: 10
+  families (masses = 4 integers in [0, 1000] normalised exactly, all-zero redrawn); every k: D4 against
+  the fold chain rule, the checker (n ≤ 8) and one permuted order; D5; D6 bound for 3 seeded tangents.
+- Vanishing witnesses (exact): decay and no-decay families of D6 for s, p ∈ {1/2, 1/10} and every op
+  by order duality, n ∈ {2, 4, …, 256}.
+- Dependence and parameterisation (exact): D7 witness and grid; D8 square parameterisation on all θ with
+  entries in {−2, …, 2}, θ ≠ 0, against the checker; softmax identities on the grid p; D9 projection on
+  all v with entries in {−1, −1/2, 0, 1/2, 1, 3/2}, KKT and idempotence, projected steps η ∈ {0, 1/4, 1, 4}.
+- Float (D10 test): float64 and float32 Jacobians of chains n ∈ {2, 4, …, 256}, 10 families per seed and
+  op, from float operands (float32 operands for float32), every k; bound checked per entry with exact
+  s_j. Measurement only, no threshold: forward and central float differences of chain outputs for
+  h = 10^−j, j = 1..12, max absolute error against the exact Jacobian; float softmax Jacobian against
+  central differences on the same h; gradient norms of jac_reduce over n.
+- Outputs: metrics JSON (compared byte for byte between two runs), raw JSONL (gzip mtime 0, committed
+  with a scoped exception and a fail-closed verifier as in SVA-03 review R2), environment, commands,
+  exit codes, SHA256SUMS.
+
+## 10. Gates
+
+- G0: OWNER review of this contract, `PROOFS.md`, `golden.json` and ADR-004, then explicit OWNER GO for
+  implementation. CPU only, standard library, no installs.
+- G1: `golden.json` passes through the oracle and through the checker.
+- G2: every error case of §5 is triggered by at least one negative test.
+- G3: D1–D5, D7–D9 hold on the E4 exact sets in unit tests; D6 bound and both witnesses as tests.
+- G4: the dual-number checker agrees with the oracle on the grid, near-zero and parameterisation sets.
+- G5: mutation run, each killed: A_b built from C_op[k, j, i] (transposed operands); J_a and J_b swapped;
+  VJP with J instead of Jᵀ; transform-path derivative with the wrong kind (one per op); `jac_reduce`
+  including the factor j = k; `jac_reduce` omitting one other factor; `jac_reuse` returning A_a + B_a;
+  `jac_sq` without the −p_i term; `tangent_project` subtracting Σ g instead of Σ g / 4;
+  `project_simplex` without the threshold step; `grad_brier` with the wrong sign.
+- G6: E4 recorded with SHA256SUMS; metrics identical across two runs; D10 bound holds on every float
+  entry. Missing evidence means HOLD.
+
+## 11. Toolchain and non-claims
+
+Python 3.13 standard library only. No installs, no Rust, no Semantic compiler, CPU only.
+No claim of novelty (prior art in the preamble), of a gradient through discrete execution, of a float
+bound beyond D10 for its frozen algorithm, of training success, calibration or learned meaning (SVA-05).
+Float differences, softmax and log loss are measured, not bounded. No change to the Semantic quad,
+SVA-01, SVA-02, SVA-03 or their evidence.
+
+## 12. Amendments
+
+None.
