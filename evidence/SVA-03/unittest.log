@@ -1,0 +1,35 @@
+test_each_smuggling_variant_is_flagged (test_checker_audit.CheckerAudit.test_each_smuggling_variant_is_flagged) ... ok
+test_real_checker_passes_all_layers (test_checker_audit.CheckerAudit.test_real_checker_passes_all_layers) ... ok
+test_arity_type (test_errors.Errors.test_arity_type) ... ok
+test_domain (test_errors.Errors.test_domain) ... ok
+test_kind (test_errors.Errors.test_kind) ... ok
+test_op_and_undetermined (test_errors.Errors.test_op_and_undetermined) ... ok
+test_sum_and_negative_in_image_domain (test_errors.Errors.test_sum_and_negative_in_image_domain) ... ok
+test_cancellation_corner (test_golden.Golden.test_cancellation_corner) ... ok
+test_chain3 (test_golden.Golden.test_chain3) ... ok
+test_convolution (test_golden.Golden.test_convolution) ... ok
+test_dependence_counterexample (test_golden.Golden.test_dependence_counterexample) ... ok
+test_image_domain (test_golden.Golden.test_image_domain) ... ok
+test_kind_map_and_normalisers (test_golden.Golden.test_kind_map_and_normalisers) ... ok
+test_matrices (test_golden.Golden.test_matrices) ... ok
+test_negation_duality (test_golden.Golden.test_negation_duality) ... ok
+test_orientation_counterexamples (test_golden.Golden.test_orientation_counterexamples) ... ok
+test_zeta_example (test_golden.Golden.test_zeta_example) ... ok
+test_T5_reduce_equals_fold_and_is_permutation_invariant (test_properties.Chains.test_T5_reduce_equals_fold_and_is_permutation_invariant) ... ok
+test_T2_grid_pairs (test_properties.Convolution.test_T2_grid_pairs) ... ok
+test_T4_classification (test_properties.ImageDomain.test_T4_classification) ... ok
+test_T4_closed_under_product (test_properties.ImageDomain.test_T4_closed_under_product) ... ok
+test_T6_on_grid (test_properties.NegationDuality.test_T6_on_grid) ... ok
+test_T1_inverse_on_all_of_Q4 (test_properties.RoundTrips.test_T1_inverse_on_all_of_Q4)
+zeta and mobius are mutually inverse on arbitrary rational vectors (not only the simplex). ... ok
+test_T1_round_trip_on_grid (test_properties.RoundTrips.test_T1_round_trip_on_grid) ... ok
+test_T9_binary (test_witnesses_counts.Counts.test_T9_binary) ... ok
+test_T9_chains (test_witnesses_counts.Counts.test_T9_chains) ... ok
+test_T3_every_wrong_kind_fails_on_some_basis_pair (test_witnesses_counts.Witnesses.test_T3_every_wrong_kind_fails_on_some_basis_pair) ... ok
+test_T3_right_kind_holds_on_all_basis_pairs (test_witnesses_counts.Witnesses.test_T3_right_kind_holds_on_all_basis_pairs) ... ok
+test_T7_witness (test_witnesses_counts.Witnesses.test_T7_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 268.269s
+
+OK

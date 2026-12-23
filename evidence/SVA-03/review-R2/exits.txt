@@ -1,0 +1,5 @@
+suite_full 0
+mutants 0
+verify 0
+neg_a 0
+neg_b 0

@@ -1,0 +1,7 @@
+# exact tree: git archive 75232503dbbcde3d3cb51560df9a8d76789f2b30 | tar -x -C tree   (branch research/sva-03-transforms)
+cd tree && python3 -I -B tests/sva03/run_tests.py -v                      # full tier, 31 tests (29 + test_e3_raw x2)
+cd tree && python3 -I -B tests/sva03/mutants.py mutants.json              # G5, fast tier, in parallel with the suite
+cd tree && python3 -I -B experiments/sva03/verify_e3_raw.py               # committed raw file: hash, schema, recomputation
+cd tree && NEG_OUT=negative_checks_run-a.json python3 -I -B experiments/sva03/negative_checks.py "$PWD"
+cd tree && NEG_OUT=negative_checks_run-b.json python3 -I -B experiments/sva03/negative_checks.py "$PWD"
+diff of the two .txt runs after removing /tmp paths: equal

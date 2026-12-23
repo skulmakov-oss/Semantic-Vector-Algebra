@@ -1,0 +1,569 @@
+[
+ {
+  "case": "A1 missing fixtures/sva03/golden.json",
+  "expected": "suite exit != 0, no skip",
+  "got": "exit 1: FAILED (errors=5)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "A2 missing src checker_transform.py",
+  "expected": "suite exit != 0, no skip",
+  "got": "exit 1: FAILED (failures=2, errors=4)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "A3 missing src transform.py",
+  "expected": "suite exit != 0, no skip",
+  "got": "exit 1: FAILED (failures=3, errors=4)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "A4 missing src lift.py (SVA-02 dependency)",
+  "expected": "suite exit != 0, no skip",
+  "got": "exit 1: FAILED (failures=3, errors=4)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B1 truncated golden.json (invalid JSON)",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (errors=5)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B2 golden.json without key 'convolution'",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (errors=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt matrices.k_down.M.3.0 1 -> -1",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt convolution.2.product.1 1 -> 1/2",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt orientation_counterexamples.3.product.1 1 -> 0",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt dependence_counterexample.Z_out_J1.2 0 -> 1/4",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=2)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt image_domain.2.expect NEGATIVE -> ok",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (errors=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt kind_of_op.tand t_up -> t_down",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt negation_duality.t_up_neg_w.0 3/10 -> 1",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "B3 corrupt chain3.out.3 7/8 -> 1/2",
+  "expected": "suite exit != 0",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C01 from_coordinates float",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C02 from_coordinates NaN",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C03 from_coordinates inf",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C04 from_coordinates None entry",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C05 from_coordinates string entry",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C06 from_coordinates bool entry",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C07 from_coordinates 3 entries",
+  "expected": "ARITY",
+  "got": "ARITY",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C08 from_coordinates 5 entries",
+  "expected": "ARITY",
+  "got": "ARITY",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C09 from_coordinates None",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C10 from_coordinates normaliser 9/10",
+  "expected": "SUM",
+  "got": "SUM",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C11 from_coordinates Mobius negative",
+  "expected": "NEGATIVE",
+  "got": "NEGATIVE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C12 from_coordinates negative coordinate",
+  "expected": "NEGATIVE",
+  "got": "NEGATIVE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C13 unknown kind",
+  "expected": "KIND",
+  "got": "KIND",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C14 kind None",
+  "expected": "KIND",
+  "got": "KIND",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C15 zeta of plain list",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C16 zeta of 3-list",
+  "expected": "ARITY",
+  "got": "ARITY",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C17 zeta of None",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C18 forged Transformed()",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C19 tmul of two kinds",
+  "expected": "KIND",
+  "got": "KIND",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C20 tmul with a WeightedQuad",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C21 mobius of a WeightedQuad",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C22 mobius of None",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C23 lift2_transform JointQuad2 (= a b^T)",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C24 lift2_transform (a, b) tuple",
+  "expected": "UNDETERMINED",
+  "got": "UNDETERMINED",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C25 lift2_transform Marginals",
+  "expected": "UNDETERMINED",
+  "got": "UNDETERMINED",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C26 lift2_transform None",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C27 lift2_transform unknown op",
+  "expected": "OP",
+  "got": "OP",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C28 lift2_transform op None",
+  "expected": "OP",
+  "got": "OP",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C29 family of one",
+  "expected": "ARITY",
+  "got": "ARITY",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C30 empty family",
+  "expected": "ARITY",
+  "got": "ARITY",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C31 family not a sequence",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C32 family with a plain list",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C33 reduce_ind on a bare list",
+  "expected": "UNDETERMINED",
+  "got": "UNDETERMINED",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C34 reduce_ind on None",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C35 forged IndependentFamily()",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C36 forged IndependentPair()",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C37 WeightedQuad negative mass",
+  "expected": "NEGATIVE",
+  "got": "NEGATIVE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C38 WeightedQuad sum 3/4",
+  "expected": "SUM",
+  "got": "SUM",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C39 WeightedQuad float",
+  "expected": "TYPE",
+  "got": "TYPE",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C40 neg_transformed of WeightedQuad",
+  "expected": "DOMAIN",
+  "got": "DOMAIN",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C41 kind_of unknown op",
+  "expected": "OP",
+  "got": "OP",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C42 matrix unknown kind",
+  "expected": "KIND",
+  "got": "KIND",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "C43 object.__new__ forged Transformed into mobius",
+  "expected": "exception (no value)",
+  "got": "AttributeError",
+  "pass": true,
+  "detail": "Python limitation: forging is possible, but the forged object carries no coordinates and fails"
+ },
+ {
+  "case": "D1 E3 with a broken reduce_ind (drops last operand)",
+  "expected": "run_e3 exit 1, exact_failures_total > 0",
+  "got": "exit 1: {\"exact_failures_total\": 96}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "D2 E3 OUT_DIR is an existing file",
+  "expected": "exit != 0 before any result is written",
+  "got": "exit 1: FileExistsError: [Errno 17] File exists: '/tmp/sva03_neg_qxw1q2am/t/README.md'",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "E1 no try/except in src/python/sva/transform.py",
+  "expected": "0 try, 0 except",
+  "got": "0 try, 0 except",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "E1 no try/except in src/python/sva/checker_transform.py",
+  "expected": "0 try, 0 except",
+  "got": "0 try, 0 except",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F00 committed raw file verifies (control)",
+  "expected": "exit 0",
+  "got": "exit 0: {\"ok\": true, \"raw_sha256\": \"d2e63032c37e597ca49a3a7265e81f46593037e2f280766f1b3237ba1aa67902\", \"lines\": 1920, \"float_values_recomputed\": 307",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F01 missing raw e3_float_chains.jsonl.gz",
+  "expected": "verifier exit 2",
+  "got": "exit 2: {\"ok\": false, \"error\": \"missing e3_float_chains.jsonl.gz in /tmp/sva03_neg_u85j9045/t/evidence/SVA-03\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F02 missing e3_runs_sha256.txt",
+  "expected": "verifier exit 2",
+  "got": "exit 2: {\"ok\": false, \"error\": \"missing e3_runs_sha256.txt in /tmp/sva03_neg_hb9efddb/t/evidence/SVA-03\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F03 missing e3_metrics.json",
+  "expected": "verifier exit 2",
+  "got": "exit 2: {\"ok\": false, \"error\": \"missing e3_metrics.json in /tmp/sva03_neg_9zpzfbvo/t/evidence/SVA-03\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F04 one bit flipped in the raw file (hashes kept)",
+  "expected": "exit 1, hash (reason: committed raw sha256)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"committed raw sha256 0f9b8dccd80db73c1e525afe1ee65851cc0cd0dc7e9cd09f1d47bf4e00094b88 != recorded d2e63032c37e597ca4",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F05 run-b raw hash line removed",
+  "expected": "exit 1, both runs required (reason: must list the raw file of run-a and run-b, found ['e3_run-a)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"e3_runs_sha256.txt must list the raw file of run-a and run-b, found ['e3_run-a/raw/float_chains.jsonl.gz']\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F06 run-b raw hash differs from run-a",
+  "expected": "exit 1, runs differ (reason: run-a and run-b raw hashes differ)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"run-a and run-b raw hashes differ\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F07 truncated gzip, hashes re-recorded",
+  "expected": "exit 1, decode (reason: decode failed)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"gzip/utf-8 decode failed: EOFError\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F08 gzip mtime not 0, hashes re-recorded",
+  "expected": "exit 1, gzip header (reason: mtime 0)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"not a gzip stream with mtime 0\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F09 last line dropped, hashes re-recorded",
+  "expected": "exit 1, line count (reason: expected 1920 lines)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"expected 1920 lines, got 1919\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F10 first two lines swapped, hashes re-recorded",
+  "expected": "exit 1, order (reason: (seed, op, n, i))",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: (seed, op, n, i) (20261222, 'kjoin', 2, 1) != expected (20261222, 'kjoin', 2, 0)\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F11 extra key in line 1, hashes re-recorded",
+  "expected": "exit 1, strict keys (reason: keys)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: keys ['extra', 'f32_table', 'f32_transform', 'f64_table', 'f64_transform', 'i', 'min_exact_mass', 'n', 'op',",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F12 missing key in line 1, hashes re-recorded",
+  "expected": "exit 1, strict keys (reason: keys)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: keys ['f32_table', 'f32_transform', 'f64_table', 'f64_transform', 'i', 'n', 'op', 'seed'] != ['f32_table', '",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F13 float as JSON number, hashes re-recorded",
+  "expected": "exit 1, type (reason: must be a string)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1 f64_table[0]: float value must be a string, got float\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F14 non-canonical float literal, hashes re-recorded",
+  "expected": "exit 1, canonical repr (reason: non-canonical)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1 f64_table[0]: non-canonical float repr '0.087241304199450110'\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F15 three values in a vector, hashes re-recorded",
+  "expected": "exit 1, arity (reason: must be a list of 4)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: f32_table must be a list of 4\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F16 seed as a string, hashes re-recorded",
+  "expected": "exit 1, type (reason: seed must be an int)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: seed must be an int\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F17 one value moved by 1 ulp, hashes re-recorded",
+  "expected": "exit 1, recomputation (reason: differs from recomputation)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"line 1: f64_transform differs from recomputation\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F18 aggregated float statistic altered in e3_metrics.json",
+  "expected": "exit 1, aggregation (reason: aggregated statistics differ)",
+  "got": "exit 1: {\"ok\": false, \"error\": \"aggregated statistics differ from e3_metrics.json float_chains\"}",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "case": "F19 suite with the raw file missing",
+  "expected": "suite exit != 0, no skip",
+  "got": "exit 1: FAILED (failures=1)",
+  "pass": true,
+  "detail": ""
+ }
+]
