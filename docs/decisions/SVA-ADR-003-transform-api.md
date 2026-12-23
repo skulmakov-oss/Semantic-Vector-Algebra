@@ -1,6 +1,7 @@
 # SVA-ADR-003 — API of the coordinate transforms
 
-Status: PROPOSED (awaiting OWNER acceptance). Stage: SVA-03.
+Status: ACCEPTED by OWNER 2026-12-23 (`SVA-03-CONTRACT-ACCEPTANCE-2026-12-23.md`), items 1–6 as
+proposed. Stage: SVA-03.
 Depends on SVA-ADR-002 (ACCEPTED) and SVA-ADR-001 (PROPOSED; not accepted or frozen by this ADR).
 
 ## Question
