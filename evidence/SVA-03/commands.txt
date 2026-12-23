@@ -1,0 +1,6 @@
+# exact tree: git archive be134b09142f919ae7c66f1657afadc8c56ca672 | tar -x -C tree   (branch research/sva-03-transforms, local)
+cd tree && python3 -I -B tests/sva03/run_tests.py -v               # full tier = E3 exact sets (G1-G4, T3, T7, T9, audit)
+cd tree && python3 -I -B tests/sva03/mutants.py mutants.json       # G5, fast tier, 4 workers (in parallel with the suite)
+cd tree && python3 -I -B experiments/sva03/run_e3.py E3/run-a      # run-a then run-b, sequential, nothing else running
+cd tree && python3 -I -B experiments/sva03/run_e3.py E3/run-b
+cmp E3/run-a/metrics.json E3/run-b/metrics.json && cmp E3/run-a/raw/float_chains.jsonl.gz E3/run-b/raw/float_chains.jsonl.gz

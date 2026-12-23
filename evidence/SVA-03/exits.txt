@@ -1,0 +1,3 @@
+unittest exit=0 (29 tests OK, full tier, 268 s)
+mutants exit=0 (17 applied, 17 killed; contract G5 list 12/12)
+e3 run-a exit=0 (309 s), run-b exit=0 (381 s); metrics.json and float_chains.jsonl.gz byte-identical; timing files differ by design
