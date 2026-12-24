@@ -171,7 +171,7 @@ the frozen SVA-02/SVA-03 tables and matrices.
 | analytic Jacobians and VJPs (oracle `diff.py`) | all D | — |
 | transform-path Jacobian (oracle, §4.8–4.10) | D3, D4 | SVA-03 passes |
 | chain-rule product of L-ind Jacobians along the fold (oracle test helper) | D4 | SVA-02 tables |
-| exact finite differences on SVA-02 `lift2` / SVA-03 `reduce_ind` | D2, D4, D7 | evaluation only |
+| exact finite differences on SVA-02 `lift2` / SVA-03 `reduce_ind` (replaced by A2, §12: test-only polynomial evaluator) | D2, D4, D7 | evaluation only |
 | independent checker: forward-mode dual numbers over `Fraction` (§8) | all D | none |
 | float paths (E4) | D10 bound, measurements | none of the exact code |
 
@@ -224,7 +224,7 @@ Disagreement is HOLD.
 - G2: every error case of §5 is triggered by at least one negative test.
 - G3: D1–D5, D7–D9 hold on the E4 exact sets in unit tests; D6 bound and both witnesses as tests.
 - G4: the dual-number checker agrees with the oracle on the grid, near-zero and parameterisation sets.
-- G5: mutation run, each killed: A_b built from C_op[k, j, i] (transposed operands); J_a and J_b swapped;
+- G5 (first mutant replaced by A2, §12): mutation run, each killed: A_b built from C_op[k, j, i] (transposed operands); J_a and J_b swapped;
   VJP with J instead of Jᵀ; transform-path derivative with the wrong kind (one per op); `jac_reduce`
   including the factor j = k; `jac_reduce` omitting one other factor; `jac_reuse` returning A_a + B_a;
   `jac_sq` without the −p_i term; `tangent_project` subtracting Σ g instead of Σ g / 4;
@@ -287,3 +287,31 @@ SVA-01, SVA-02, SVA-03 or their evidence.
   - Gates: G3 adds D6a/D6b on `vanishing.mixed` and on the E4 chains; G6 adds that every frozen
     out-of-domain case is rejected and every accepted boundary case meets the bound. D10 is not claimed
     for any input outside Dom_u.
+
+- A2, 2026-12-24 (Codex review of PR #6 at `b00a5f0c48a0124af87a1d7cbf0b8d776c6abfa5`, two findings,
+  both confirmed; OWNER: "Готовить A2"; G0 stays HOLD). No hypothesis, operation, type, error code or
+  distribution domain changes.
+
+  G5, equivalent mutant replaced. All four ops are commutative (i ∘ j = j ∘ i from the bit rules), so
+  C_op[k, j, i] = C_op[k, i, j] for all 64 entries of each op (golden `a2.commutativity`), and the mutant
+  "A_b built from C_op[k, j, i]" is equivalent: it changes no Jacobian for any input. It is withdrawn
+  from the kill requirement and listed as equivalent. Replacement, non-equivalent mutant: "A_b built
+  from the tensor of the paired op (kjoin ↔ kmeet, tand ↔ tor)"; it differs from A_b already at b = e_N
+  for every op (golden `a2.mutant_witness`). Every other G5 mutant is unchanged; none is equivalent
+  (A_b is not symmetric, a ≠ b separates the swap of J_a and J_b, golden witnesses cover the rest).
+
+  Difference probes off the simplex. §2.1 defines derivatives of the polynomial extensions, but the
+  exact differences of §7 and §9 cannot run through `lift2` / `reduce_ind`: a central probe at a vertex
+  leaves the simplex (a = e_N, u = e_F − e_N, h = 1 gives the probe (2, −1, 0, 0), which `WeightedQuad`
+  refuses with `NEGATIVE`). The §7 row "exact finite differences on SVA-02 `lift2` / SVA-03
+  `reduce_ind`" is replaced by a test-only polynomial evaluator, frozen here:
+  - module `tests/sva04/_poly.py`, test code only: not in `src/`, not exported, never imported by the
+    oracle or the checker; it takes and returns plain tuples of 4 exact numbers (int / Fraction; float,
+    bool, None and other types refused with `TypeError`), never a `WeightedQuad` or `Direction`;
+  - `poly_lift2(op, x, y)` = Σ_{i,j} [i ∘ j = k] x_i y_j from its own bit rules (bilinear extension);
+    `poly_reduce(op, xs)` = left fold of `poly_lift2` (n ≥ 2); `poly_reuse(op, x)` = Σ_i [i ∘ i = k] x_i;
+  - agreement test: on admissible inputs they equal `lift2(op, declare_independent(…))`, `reduce_ind`
+    and `lift2(op, couple_diagonal(…))` exactly (E4 grid and chain sets);
+  - all exact differences of D2, D4 and D7 in tests and E4 use these evaluators; the API and the
+    distribution domain are unchanged (`lift2`, `reduce_ind` still refuse signed vectors).
+  Golden `a2.offsimplex_probe` records the vertex probe and its exact central difference for every op.

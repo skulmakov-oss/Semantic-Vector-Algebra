@@ -204,3 +204,17 @@ x(1 + δ), |δ| ≤ u (masses here are 0 or normal), so |s_j − 1| ≤ u Σ x =
 
 Outside Dom_u nothing is claimed. Overflow witness: n = 2 and an operand (Ω, Ω, 0, 0), Ω the largest
 finite float of the format: s_j = 2Ω is outside Dom_u, and the k_down coordinate F = fl(Ω + Ω) = +inf.
+
+## A2 (2026-12-24). Equivalent mutant and off-simplex differences
+
+Commutativity. Each op is bitwise ∨ or ∧ on (t, f) (SVA-02 §2), and ∨, ∧ are commutative, so
+i ∘ j = j ∘ i and C_op[k, i, j] = C_op[k, j, i]. Hence a Jacobian built from C_op[k, j, i] equals the one
+built from C_op[k, i, j] for every input: the transposition mutant is equivalent and cannot be killed.
+The paired-op mutant is not: A_{e_N} for kjoin is the identity (N is the unit of ⊕), while for kmeet
+A_{e_N}[k, i] = [i ⊗ N = k] = [k = N], which is not the identity; likewise for tand (unit T) against
+tor at e_N, where i ∧ N and i ∨ N differ (F ∧ N = F, F ∨ N = N).
+
+Off-simplex differences. D2 and D4 are identities of polynomials on all of ℚ⁴ (bilinear / multilinear
+extensions), so central differences are exact for any probe, inside or outside the simplex, provided
+the evaluator is the polynomial itself. On admissible inputs the polynomial coincides with the lift
+(same formula), so an agreement test ties the test-only evaluator to the API.
