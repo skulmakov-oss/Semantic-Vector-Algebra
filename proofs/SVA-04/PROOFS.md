@@ -218,3 +218,15 @@ Off-simplex differences. D2 and D4 are identities of polynomials on all of ℚ�
 extensions), so central differences are exact for any probe, inside or outside the simplex, provided
 the evaluator is the polynomial itself. On admissible inputs the polynomial coincides with the lift
 (same formula), so an agreement test ties the test-only evaluator to the API.
+
+## A3 (2026-12-24). Which differences are exact
+
+The last paragraph of §A2 is corrected. A central difference [g(x + h v) − g(x − h v)] / 2h of a polynomial
+g equals the directional derivative for every h iff the terms of odd degree ≥ 3 in h vanish. For L-ind
+(bilinear) the expansion stops at h² (D2), and for reuse (linear) at h, so both are exact for any probe.
+reduce_ind is multilinear of degree n: along a direction that moves m operands its expansion has degree
+m in h, so for m ≥ 3 the h³ term can remain. Example: kjoin, a_1 = … = a_4 = e_N, every operand moved by
+u = e_F − e_N, h = 1: the probes are e_F and (2, −1, 0, 0) for all four operands, the polynomial gives
+e_F and (16, −15, 0, 0), so the central difference is (−8, 8, 0, 0), while Σ_k jac_reduce(k) u = 4u =
+(−4, 4, 0, 0) (golden `a3.joint_probe`). Moving one operand a_k (m = 1) leaves an affine function
+of h, so central and forward differences both equal jac_reduce(k) u exactly.

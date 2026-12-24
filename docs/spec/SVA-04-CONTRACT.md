@@ -315,3 +315,15 @@ SVA-01, SVA-02, SVA-03 or their evidence.
   - all exact differences of D2, D4 and D7 in tests and E4 use these evaluators; the API and the
     distribution domain are unchanged (`lift2`, `reduce_ind` still refuse signed vectors).
   Golden `a2.offsimplex_probe` records the vertex probe and its exact central difference for every op.
+
+- A3, 2026-12-24 (Codex review of PR #6 at `759543ed38aa8bafc27dcead60aff8fdacbf2a2d`, one finding,
+  confirmed; corrects a sentence of A2; G0 stays HOLD). PROOFS §A2 stated that central differences are
+  exact "for any probe" for D2 and D4. That holds for D2 (bilinear, degree 2) and D7 (linear), but not for
+  D4 when several operands of a reduction move at once: reduce_ind is multilinear of degree n along such
+  a direction, and the central difference keeps the odd terms of degree ≥ 3. Counterexample (golden
+  `a3.joint_probe`): kjoin, four operands at e_N, each moved along e_F − e_N, h = 1: central difference
+  (−8, 8, 0, 0), directional derivative Σ_k jac_reduce(k) u = (−4, 4, 0, 0). Rule frozen: exact
+  differences for D4 move one operand at a time with the others fixed (reduce_ind is linear in each
+  operand, so the central and the forward difference both equal jac_reduce(k) u for every h ≠ 0; golden
+  `a3.single_operand_probe`); D2 may use joint probes (exact); no exactness check uses a joint probe of a
+  reduction with n ≥ 3.
