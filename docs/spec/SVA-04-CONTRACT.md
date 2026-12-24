@@ -124,7 +124,8 @@ the frozen SVA-02/SVA-03 tables and matrices.
   a, b: 1ᵀ A_b = 1ᵀ, 1ᵀ B_a = 1ᵀ, J maps T to T, and a cotangent c 1 pulls back to c 1 (no tangent
   component). The same holds for `jac_reduce` and `jac_neg`; for `jac_sq`: Σ_i ∂p_i/∂θ_j = 0. F: any
   mismatch.
-- D6 [theorem + exact test] Vanishing and saturation under repeated ops. Let τ be the normalising
+- D6 [theorem + exact test] (necessity claim withdrawn and exact condition added by amendment A1, §12)
+  Vanishing and saturation under repeated ops. Let τ be the normalising
   coordinate of κ = kind_of(op) and e_τ the absorbing state of op (S for kjoin, N for kmeet, T for tor,
   F for tand); ρ_j = max_{x ≠ τ} (Z_κ a_j)(x) (for kjoin ρ_j = 1 − w_S − min(w_F, w_T)). For a declared
   independent family: |reduce_ind − e_τ|_∞ ≤ 4 Π_j ρ_j, and for every tangent u,
@@ -154,7 +155,7 @@ the frozen SVA-02/SVA-03 tables and matrices.
   at w_t = 0 (failure case, not part of the exact API). `project_simplex` returns an admissible point,
   is idempotent on the simplex and satisfies the KKT conditions exactly; a projected step
   project_simplex(w − η g) is admissible for every rational η ≥ 0. F: any violation.
-- D10 [theorem, float bound + test] For the frozen float algorithm of E4 (§9: float zeta by the fast
+- D10 [theorem, float bound + test] (domain restricted by amendment A1, §12) For the frozen float algorithm of E4 (§9: float zeta by the fast
   passes, coordinatewise product over j ≠ k in increasing j, column c = fast Möbius of d ⊙ Z e_c, every
   operation rounded to nearest in float64, or in float32 via `struct` 'f', which is correctly rounded
   for +, −, × of float32 values), n ≤ 256, and float operands a_j with nonnegative entries and exact
@@ -241,4 +242,48 @@ SVA-01, SVA-02, SVA-03 or their evidence.
 
 ## 12. Amendments
 
-None.
+- A1, 2026-12-24 (OWNER review "Nemo" of PR #6 at `24fed5045f3be6fb28b5f9ba50b97fc2feed514b`; G0 stays
+  HOLD). Two statements of §6 were wrong or unbounded; they are corrected here and the proofs are in
+  `proofs/SVA-04/PROOFS.md` §A1. No operation, type, error code or other hypothesis changes.
+
+  D6, corrected. The upper bounds of D6 in terms of ρ_j stay valid, but they are only sufficient. The
+  sentence "gradients vanish geometrically, and the value saturates at the absorbing state, exactly when
+  the ρ_j are bounded below 1; they do not when an operand family keeps some ρ_j = 1" is withdrawn: it is
+  false. Counterexample (golden `vanishing.mixed`, case `alternating_F_T`): kjoin, operands alternating
+  e_F, e_T with at least two of each, n ≥ 4. Every ρ_j = 1, yet every non-normalising coordinate of
+  ⊙_j Z a_j and of ⊙_{j≠k} Z a_j is 0, so reduce_ind = e_S and jac_reduce(k) u = 0 for every u ∈ T and
+  every k. Exact replacement (coordinatewise, two-sided):
+  - D6a. With d^{(k)} = ⊙_{j≠k} Z_κ a_j and D_k = max_{x≠τ} d^{(k)}_x, the gain
+    N_k = max{|jac_reduce(k) u|_∞ : u ∈ T, |Z_κ u|_∞ ≤ 1} satisfies D_k ≤ N_k ≤ 4 D_k. Hence
+    jac_reduce(k) vanishes on T iff d^{(k)}_x = 0 for every x ≠ τ (every non-normalising coordinate has a
+    zero factor among the j ≠ k), and along a sequence of families the tangent gradient tends to 0 iff
+    D_k → 0.
+  - D6b. With p = ⊙_j Z_κ a_j and P = max_{x≠τ} p_x: P/4 ≤ |reduce_ind − e_τ|_∞ ≤ 4 P; the value saturates
+    at e_τ iff P → 0, and equals e_τ iff p_x = 0 for every x ≠ τ.
+  - D6c. Π_{j≠k} ρ_j ≥ D_k and Π_j ρ_j ≥ P, so ρ_j ≤ ρ < 1 is sufficient for geometric vanishing and
+    saturation (the D6 bounds), and not necessary. ρ_j = 1 for some or all j does not prevent vanishing.
+  - Witnesses (golden `vanishing.mixed`, every op by order duality): `alternating_F_T` (all ρ_j = 1,
+    D_k = 0, N_k = 0); `alternating_NF_NT` (operands ½e_N + ½e_F and ½e_N + ½e_T alternating: all ρ_j = 1 at
+    different coordinates, D_k = 2^{−m} decays); `one_rho1_rest_below` (one operand ½e_N + ½e_F, the others
+    ½e_N + ½e_S: decays); `all_rho1_same_coordinate` (all ½e_N + ½e_F: D_k = 1, no decay). Each records d,
+    D_k, N_k, P and reduce_ind; tests check D6a, D6b exactly on them and on the E4 chain sets.
+
+  D10, domain restricted. As frozen, D10 allowed any nonnegative float operands; then the float zeta can
+  overflow before any bound applies. Counterexample (golden `float_domain.overflow_witness`): n = 2, the
+  other operand (max_float, max_float, 0, 0): its k_down coordinate F = max + max = +inf in float64
+  (likewise in float32). D10 now holds only on the domain Dom_u:
+  - 2 ≤ n ≤ 256; every entry of every a_j finite and ≥ 0 (and a float32 value in the float32 run); the
+    exact sum s_j of each operand in [1 − 4u, 1 + 4u]. Operands rounded entrywise from an admissible
+    exact quadit lie in Dom_u (|s_j − 1| ≤ u).
+  - On Dom_u (proof §A1): every intermediate of the frozen algorithm is finite with magnitude ≤ 8, no
+    overflow occurs, Q ≤ (1 + 4u)^{n−1} ≤ 1 + γ_{4n}, and the D10 bound 4 Q (γ_{3n} + 3 N_min) holds.
+  - Outside Dom_u the E4 float harness computes nothing: it records the case as rejected (`FLOAT_DOMAIN`,
+    an E4 status, not an API error code) and HOLD for any claim about it. Frozen negative boundaries
+    (golden `float_domain.reject`), each must be rejected: a NaN entry; a +inf entry; a negative entry;
+    s_j = 1 + 8u; s_j = 1 − 8u; the overflow witness; n = 257; in the float32 run an entry that is not a
+    float32 value. Frozen accepted boundaries (golden `float_domain.accept`), each must be accepted and
+    satisfy the bound: the float roundings of e_N, of (¼, ¼, ¼, ¼) and of (1/3, 1/3, 1/6, 1/6), and s_j at
+    exactly 1 + 4u and 1 − 4u.
+  - Gates: G3 adds D6a/D6b on `vanishing.mixed` and on the E4 chains; G6 adds that every frozen
+    out-of-domain case is rejected and every accepted boundary case meets the bound. D10 is not claimed
+    for any input outside Dom_u.

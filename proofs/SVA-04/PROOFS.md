@@ -152,3 +152,55 @@ Hence |fl(J_k)[r, c] − J_k[r, c]| ≤ Σ_x |M[r, x]| Z[x, c] (|d̂_x − d_x| 
 
 Remark. The bound concerns the Jacobian for given float operands. The error of rounding exact operands
 to float, and of float finite differences, is measured in E4, not bounded here.
+
+## A1 (2026-12-24). Corrections after OWNER review of `24fed50`
+
+### D6a. Exact two-sided gain of `jac_reduce`
+
+Fix k, κ = kind_of(op), τ its normalising coordinate, d = d^{(k)} = ⊙_{j≠k} Z a_j, D_k = max_{x≠τ} d_x.
+For u ∈ T put g = Z u. Z is a bijection of ℚ⁴ and g_τ = Σ u = 0, so g ranges over exactly
+G = {g : g_τ = 0} as u ranges over T, and jac_reduce(k) u = M (d ⊙ g).
+Upper: |M (d ⊙ g)|_∞ ≤ ‖M‖_∞ max_{x≠τ} d_x |g_x| ≤ 4 D_k |g|_∞.
+Lower: let x* ≠ τ attain D_k and g = e_{x*} ∈ G. Then M (d ⊙ g) = D_k · (column x* of M). M is
+unitriangular in a linear extension of the order (SVA-03 T1), so M[x*, x*] = 1 and |M (d ⊙ g)|_∞ ≥ D_k.
+Hence D_k ≤ N_k ≤ 4 D_k. In particular jac_reduce(k) is 0 on T iff D_k = 0, i.e. iff every coordinate
+x ≠ τ has some j ≠ k with (Z a_j)(x) = 0; along a sequence of families the gain tends to 0 iff D_k → 0.
+
+### D6b. Exact two-sided distance to the absorbing state
+
+With p = ⊙_j Z a_j and P = max_{x≠τ} p_x: Z (reduce_ind − e_τ) = p − Z e_τ, which is p off τ and 0 at τ
+(D6). Upper: |reduce_ind − e_τ|_∞ ≤ ‖M‖_∞ P = 4 P. Lower: P = |Z (reduce_ind − e_τ)|_∞ ≤ ‖Z‖_∞
+|reduce_ind − e_τ|_∞ = 4 |reduce_ind − e_τ|_∞ (‖Z‖_∞ = 4: the normalising row is all ones).
+
+### D6c. ρ is sufficient, not necessary
+
+d_x = Π_{j≠k} (Z a_j)(x) ≤ Π_{j≠k} ρ_j for each x ≠ τ, so D_k ≤ Π_{j≠k} ρ_j and P ≤ Π_j ρ_j: the D6 bounds
+follow. The converse fails because the maximum in ρ_j is taken per operand and the maximum in D_k per
+coordinate: a product of per-operand maxima can stay 1 while every coordinatewise product is small.
+
+Witnesses (kjoin; the other ops by σ, φ as in D6). Z_k↓ e_F = (0, 1, 0, 1), Z_k↓ e_T = (0, 0, 1, 1).
+- alternating e_F, e_T, at least two of each (n ≥ 4): every ρ_j = 1 (coordinate F for e_F, T for e_T).
+  For any k the remaining operands still contain e_F and e_T, so d_N = d_F = d_T = 0: D_k = 0, N_k = 0,
+  P = 0, reduce_ind = e_S exactly.
+- alternating a = ½e_N + ½e_F (Z a = (½, 1, ½, 1)) and b = ½e_N + ½e_T (Z b = (½, ½, 1, 1)): every ρ_j = 1,
+  d_F = 2^{−#b}, d_T = 2^{−#a}, d_N = 2^{−(n−1)}, counts over j ≠ k: D_k = 2^{−min(#a, #b)} → 0.
+- one a = ½e_N + ½e_F and n − 1 copies of c = ½e_N + ½e_S (Z c = (½, ½, ½, 1)): ρ_a = 1, ρ_c = ½;
+  D_k = 2^{−(number of c among j ≠ k)} → 0.
+- all a = ½e_N + ½e_F: d_F = 1, D_k = 1, no decay (the D6 no-decay witness).
+
+### D10 on the domain Dom_u
+
+Dom_u: 2 ≤ n ≤ 256, entries finite and ≥ 0, s_j = Σ a_j ∈ [1 − 4u, 1 + 4u].
+No overflow. Every fast-zeta value is a sum of nonnegative entries of one operand, so
+0 ≤ ẑ_j(x) ≤ s_j (1 + γ_2) ≤ (1 + 4u)(1 + γ_2) ≤ 1 + γ_7. Every partial product of at most 255 such factors
+is ≤ (1 + γ_7)^{255} (1 + γ_{254}) ≤ 1 + γ_{2040} < 2 (float32: 2040 · 2⁻²⁴ < 1.3 · 10⁻⁴). The Möbius
+passes combine at most 4 such values with ±1 coefficients in two passes, so every intermediate is ≤ 8 in
+magnitude. The largest finite float exceeds 10³⁸, so no intermediate overflows and the model of D10
+(normal results, subnormal handled by N_min) applies. Q = Π_{j≠k} max(1, s_j) ≤ (1 + 4u)^{n−1} ≤ 1 + γ_{4n}.
+The D10 proof then applies unchanged.
+
+Rounded admissible operands are in Dom_u: rounding each nonnegative exact mass x to nearest gives
+x(1 + δ), |δ| ≤ u (masses here are 0 or normal), so |s_j − 1| ≤ u Σ x = u.
+
+Outside Dom_u nothing is claimed. Overflow witness: n = 2 and an operand (Ω, Ω, 0, 0), Ω the largest
+finite float of the format: s_j = 2Ω is outside Dom_u, and the k_down coordinate F = fl(Ω + Ω) = +inf.
