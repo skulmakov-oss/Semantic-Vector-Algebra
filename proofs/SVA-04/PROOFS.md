@@ -242,10 +242,35 @@ fl(x y) = x y (1 + δ) + η, |δ| ≤ u, |η| ≤ η_min, δ η = 0. No step nee
   multiplication result is normal and relative; if one is, the underflow case of D10 applies. [Clarified by
   A5, 2026-12-24: a subnormal factor does not by itself decide the case. When the previous partial product is
   slightly above 1, the product of a subnormal factor near N_min can round to a normal number; the branch is
-  taken only on the actual rounded partial product, and both branches are covered.]
+  taken only on the actual rounded partial product, and both branches are covered.] [Superseded by A6: the
+  branch is decided by the exact product, not by the rounded result; see §A6.]
 - Step 3 (Möbius) uses additions and subtractions only: exact when subnormal, relative otherwise.
 
 Rounding lemma (replaces the last paragraph but one of §A1). For x ≥ 0 and round to nearest:
 |fl(x) − x| ≤ u x when fl(x) is normal, and ≤ η_min (half the subnormal spacing, 2⁻¹⁰⁷⁵ or 2⁻¹⁵⁰) when x is
 below the normal range, including rounding to 0. Hence |fl(x) − x| ≤ u x + η_min, and for an admissible
 quadit |s_j − 1| ≤ u Σ x + 4 η_min = u + 4 η_min ≤ 2u: the rounded operand lies in Dom_u.
+
+## A6 (2026-12-24). Underflow is decided by the exact product
+
+Correction of §A4 (model and step 2) and of its A5 clarification. The relative model fl(x y) = x y (1 + δ),
+|δ| ≤ u, needs the exact product x y in the normal range; the branch must therefore be decided by the
+exact product of the computed operands, not by the rounded result. Counterexample to a split on the
+rounded result: x = N_min, y = 1 − u (both floats in both formats). x y = N_min (1 − u) lies below N_min,
+exactly halfway between N_min and the largest subnormal; ties to even rounds it to N_min, a normal number,
+with relative error u / (1 − u) > u. Its absolute error is u N_min = η_min, so the absolute model holds.
+This occurs inside Dom_u (kjoin, n = 3, operands (N_min, 1, 0, 0) and (1 − u, u, 0, 0): N-coordinate
+product).
+
+Model, final form (per operation, for all finite operands): if |x ∘ y| ≥ N_min for the exact result, then
+fl(x ∘ y) = (x ∘ y)(1 + δ), |δ| ≤ u; otherwise fl(x ∘ y) = x ∘ y + η with |η| ≤ η_min, and η = 0 for ± (a sum
+or difference below N_min is representable).
+
+Step 2, final form: let m be the first multiplication whose exact product p̂_{m−1} ẑ is below N_min. Before
+m every exact product is normal and the relative model gives p̂_{m−1} = p_{m−1}(1 + θ). At m:
+p̂_m = p̂_{m−1} ẑ + η, |η| ≤ η_min, and p̂_{m−1} ẑ = p_m (1 + θ') < N_min, so p_m < N_min / (1 − γ_{3n}) < 2 N_min
+and p̂_m ≤ N_min + η_min. Every later multiplication is either relative (exact product ≥ N_min) or absolute
+(≤ η_min), and every later factor is ≤ max(1, s_j)(1 + γ_2); hence d_x and d̂_x are both ≤ 3 N_min Q for
+n ≤ 256 exactly as in D10, and |d̂_x − d_x| ≤ 3 N_min Q. If no exact product falls below N_min, every
+multiplication is relative. Steps 1 and 3 use ± only (exact below N_min, relative above). The D10 bound
+4 Q (γ_{3n} + 3 N_min) on Dom_u is unchanged; golden `a6` records the boundary case in both formats.

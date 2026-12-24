@@ -351,3 +351,13 @@ SVA-01, SVA-02, SVA-03 or their evidence.
   rounded product (the previous partial product can be slightly above 1, so a factor near N_min can round to
   a normal result); the case split is on the actual rounded partial product only, as stated in the same step.
   No hypothesis, bound, domain, fixture, gate or experiment changes.
+
+- A6, 2026-12-24 (Codex review of PR #6 at `7da0f7087c906e1ae4b54daad62f07dc7aa1203d`, one finding,
+  confirmed; G0 stays HOLD). Corrects A4 and A5: a normal rounded product does not guarantee the relative
+  model. Counterexample in both formats: N_min × (1 − u) is exactly halfway below N_min and rounds (ties to
+  even) to N_min with relative error u/(1 − u) > u; its absolute error is η_min. The arithmetic model and
+  step 2 of the D10 proof now decide relative versus absolute treatment by the exact product of the
+  computed operands (below N_min: absolute, |η| ≤ η_min), not by the rounded result (PROOFS §A6). The D10
+  bound and Dom_u are unchanged. Golden `a6`: the boundary multiplication in both formats and the Dom_u
+  example (kjoin, n = 3, operands (N_min, 1, 0, 0), (1 − u, u, 0, 0), every op), each with measured error
+  ≤ bound.
