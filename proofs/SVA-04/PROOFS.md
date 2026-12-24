@@ -239,8 +239,10 @@ fl(x y) = x y (1 + δ) + η, |δ| ≤ u, |η| ≤ η_min, δ η = 0. No step nee
 - Step 1 (zeta) adds nonnegative values only; each addition is exact or relative, so ẑ_j(x) = z_j(x)(1 + θ_2)
   for subnormal entries too.
 - Step 2 splits on whether some rounded partial product is below N_min, not on the inputs: if none is, every
-  multiplication result is normal and relative; if one is, the underflow case of D10 applies. A subnormal
-  factor simply sends the product into that case.
+  multiplication result is normal and relative; if one is, the underflow case of D10 applies. [Clarified by
+  A5, 2026-12-24: a subnormal factor does not by itself decide the case. When the previous partial product is
+  slightly above 1, the product of a subnormal factor near N_min can round to a normal number; the branch is
+  taken only on the actual rounded partial product, and both branches are covered.]
 - Step 3 (Möbius) uses additions and subtractions only: exact when subnormal, relative otherwise.
 
 Rounding lemma (replaces the last paragraph but one of §A1). For x ≥ 0 and round to nearest:

@@ -344,3 +344,10 @@ SVA-01, SVA-02, SVA-03 or their evidence.
     subnormal masses next to 1, a mass that rounds to 0, and a long chain whose partial products underflow),
     each with the exact sum, Dom_u membership, the measured maximal Jacobian error and the D10 bound; tests
     require error ≤ bound on each.
+
+- A5, 2026-12-24 (OWNER review "Nemo" of PR #6 at `883b4464d8a0d655b8bdb1aa1437b1300e93bb23`, narrow
+  acceptance of A4; G0 stays HOLD). Editorial clarification of PROOFS §A4, step 2: the sentence "a subnormal
+  factor simply sends the product into that case" is corrected. A subnormal factor need not give a subnormal
+  rounded product (the previous partial product can be slightly above 1, so a factor near N_min can round to
+  a normal result); the case split is on the actual rounded partial product only, as stated in the same step.
+  No hypothesis, bound, domain, fixture, gate or experiment changes.
