@@ -361,3 +361,9 @@ SVA-01, SVA-02, SVA-03 or their evidence.
   bound and Dom_u are unchanged. Golden `a6`: the boundary multiplication in both formats and the Dom_u
   example (kjoin, n = 3, operands (N_min, 1, 0, 0), (1 − u, u, 0, 0), every op), each with measured error
   ≤ bound.
+- A7, 2026-12-24 (OWNER review "Nemo" of PR #6 at `aa6ec44d7b95878e282a29867e3acfa1d644e91e`, narrow
+  acceptance of A6; G0 stays HOLD). Editorial correction of the PROOFS §A4 rounding lemma: the relative case
+  is decided by the exact value x ≥ N_min (finite, no overflow), not by "fl(x) is normal"; below N_min the
+  error is at most η_min. The exact x = N_min (1 − u) rounds to N_min with relative error u/(1 − u) > u and
+  absolute error η_min (PROOFS §A7). The combined bound u x + η_min, Dom_u, the D10 bound, the criteria and
+  the fixtures are unchanged; the exact-value form governs every earlier statement of the model.

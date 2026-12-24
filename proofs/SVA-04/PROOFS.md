@@ -246,10 +246,12 @@ fl(x y) = x y (1 + δ) + η, |δ| ≤ u, |η| ≤ η_min, δ η = 0. No step nee
   branch is decided by the exact product, not by the rounded result; see §A6.]
 - Step 3 (Möbius) uses additions and subtractions only: exact when subnormal, relative otherwise.
 
-Rounding lemma (replaces the last paragraph but one of §A1). For x ≥ 0 and round to nearest:
-|fl(x) − x| ≤ u x when fl(x) is normal, and ≤ η_min (half the subnormal spacing, 2⁻¹⁰⁷⁵ or 2⁻¹⁵⁰) when x is
-below the normal range, including rounding to 0. Hence |fl(x) − x| ≤ u x + η_min, and for an admissible
-quadit |s_j − 1| ≤ u Σ x + 4 η_min = u + 4 η_min ≤ 2u: the rounded operand lies in Dom_u.
+Rounding lemma (replaces the last paragraph but one of §A1). For finite x ≥ 0 without overflow and round
+to nearest: |fl(x) − x| ≤ u x when the exact x ≥ N_min, and ≤ η_min (half the subnormal spacing, 2⁻¹⁰⁷⁵ or
+2⁻¹⁵⁰) when the exact x < N_min, including rounding to 0 and rounding up to N_min. Hence
+|fl(x) − x| ≤ u x + η_min, and for an admissible quadit |s_j − 1| ≤ u Σ x + 4 η_min = u + 4 η_min ≤ 2u: the
+rounded operand lies in Dom_u. [Corrected by A7, 2026-12-24: the condition read "when fl(x) is normal"; see
+§A7.]
 
 ## A6 (2026-12-24). Underflow is decided by the exact product
 
@@ -274,3 +276,15 @@ and p̂_m ≤ N_min + η_min. Every later multiplication is either relative (exa
 n ≤ 256 exactly as in D10, and |d̂_x − d_x| ≤ 3 N_min Q. If no exact product falls below N_min, every
 multiplication is relative. Steps 1 and 3 use ± only (exact below N_min, relative above). The D10 bound
 4 Q (γ_{3n} + 3 N_min) on Dom_u is unchanged; golden `a6` records the boundary case in both formats.
+
+## A7 (2026-12-24). Rounding lemma decided by the exact value
+
+Editorial correction of the §A4 rounding lemma, by the counterexample of §A6. The relative case was
+conditioned on the rounded value ("when fl(x) is normal"); the exact x = N_min (1 − u) rounds (ties to even)
+to the normal N_min with relative error u / (1 − u) > u, so that sentence was false. The case is now decided
+by the exact x: relative (|fl(x) − x| ≤ u x) for x ≥ N_min, absolute (≤ η_min) for x < N_min. The absolute
+error of the counterexample is u N_min = η_min, so the combined bound |fl(x) − x| ≤ u x + η_min, the Dom_u
+inclusion |s_j − 1| ≤ u + 4 η_min ≤ 2u, Dom_u, the D10 bound and the criteria are unchanged. The same
+rounding (exact value N_min (1 − u) to N_min, both formats) is already recorded in golden
+`a6.boundary_multiplication`; no fixture changes. Wherever an earlier statement of the model (D10, §A1, §A4)
+conditions on the result, the exact-value form of §A6 and of this lemma governs.
