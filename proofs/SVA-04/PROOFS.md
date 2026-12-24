@@ -230,3 +230,20 @@ u = e_F − e_N, h = 1: the probes are e_F and (2, −1, 0, 0) for all four oper
 e_F and (16, −15, 0, 0), so the central difference is (−8, 8, 0, 0), while Σ_k jac_reduce(k) u = 4u =
 (−4, 4, 0, 0) (golden `a3.joint_probe`). Moving one operand a_k (m = 1) leaves an affine function
 of h, so central and forward differences both equal jac_reduce(k) u exactly.
+
+## A4 (2026-12-24). Subnormal operands in D10
+
+Model used everywhere in D10 and §A1, for all finite operands (normal or subnormal) and per result
+(Higham §2.1): fl(x ± y) = (x ± y)(1 + δ), |δ| ≤ u, and the result is exact when it is subnormal;
+fl(x y) = x y (1 + δ) + η, |δ| ≤ u, |η| ≤ η_min, δ η = 0. No step needs normal inputs:
+- Step 1 (zeta) adds nonnegative values only; each addition is exact or relative, so ẑ_j(x) = z_j(x)(1 + θ_2)
+  for subnormal entries too.
+- Step 2 splits on whether some rounded partial product is below N_min, not on the inputs: if none is, every
+  multiplication result is normal and relative; if one is, the underflow case of D10 applies. A subnormal
+  factor simply sends the product into that case.
+- Step 3 (Möbius) uses additions and subtractions only: exact when subnormal, relative otherwise.
+
+Rounding lemma (replaces the last paragraph but one of §A1). For x ≥ 0 and round to nearest:
+|fl(x) − x| ≤ u x when fl(x) is normal, and ≤ η_min (half the subnormal spacing, 2⁻¹⁰⁷⁵ or 2⁻¹⁵⁰) when x is
+below the normal range, including rounding to 0. Hence |fl(x) − x| ≤ u x + η_min, and for an admissible
+quadit |s_j − 1| ≤ u Σ x + 4 η_min = u + 4 η_min ≤ 2u: the rounded operand lies in Dom_u.

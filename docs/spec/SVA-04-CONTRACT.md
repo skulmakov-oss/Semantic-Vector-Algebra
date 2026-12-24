@@ -327,3 +327,20 @@ SVA-01, SVA-02, SVA-03 or their evidence.
   operand, so the central and the forward difference both equal jac_reduce(k) u for every h ≠ 0; golden
   `a3.single_operand_probe`); D2 may use joint probes (exact); no exactness check uses a joint probe of a
   reduction with n ≥ 3.
+
+- A4, 2026-12-24 (OWNER review "Nemo" of PR #6 at `ab85422983c4125c2e4e8567f126b96b6988e765`; G0 stays
+  HOLD). D10 wording and the rounding lemma of A1 assumed that nonzero masses are normal floats. Corrected
+  without widening D10:
+  - Arithmetic model, stated for all finite operands, normal or subnormal, and applied to each result:
+    fl(x ± y) = (x ± y)(1 + δ), |δ| ≤ u, exact when the result is subnormal; fl(x y) = x y (1 + δ) + η,
+    |δ| ≤ u, |η| ≤ η_min, δ η = 0 (η_min = 2⁻¹⁰⁷⁵ float64, 2⁻¹⁵⁰ float32). The D10 proof (steps 1–3 and
+    the underflow case) uses only this model; it does not assume that inputs, zeta coordinates or nonzero
+    masses are normal. Dom_u (A1) is unchanged and contains subnormal entries.
+  - The A1 sentence "Operands rounded entrywise from an admissible exact quadit lie in Dom_u
+    (|s_j − 1| ≤ u)" is replaced by: rounding a mass x ≥ 0 to nearest gives |fl(x) − x| ≤ u x + η_min
+    (relative in the normal range, at most half the subnormal spacing below it, including rounding to 0),
+    so |s_j − 1| ≤ u + 4 η_min ≤ 2u and the rounded operand lies in Dom_u.
+  - Golden `a4`: accepted operands with subnormal masses (float64 and float32: smallest subnormal,
+    subnormal masses next to 1, a mass that rounds to 0, and a long chain whose partial products underflow),
+    each with the exact sum, Dom_u membership, the measured maximal Jacobian error and the D10 bound; tests
+    require error ≤ bound on each.
